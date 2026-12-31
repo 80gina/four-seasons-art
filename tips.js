@@ -4,15 +4,15 @@ window.Tips=(function(){
 const Q=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SITE='https://80gina.github.io/four-seasons-art/help/',out=!!window.claude,PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>';
 /* 그림판 이름과 창 제목으로 활동을 알아본다 */
 const ROOM=[['atl','atlas'],['lens','lens'],['mon','month'],['dsh','run'],['mail','parcel'],['wdr','word'],['bk','book'],['rel','reel'],['bg','bg'],['ls','snd']],
- NAME={'캐릭터 살리기':'toon','캐릭터 그리기':'toon','눈 붙이기':'toon','3D 나무':'tree','나무 그리기':'tree','수채화':'wash','수채화 이야기':'wash','먹 이야기':'muk','물길 잇기':'way','한지 화실':'han'},
+ NAME={'캐릭터 살리기':'toon','캐릭터 그리기':'toon','눈 붙이기':'toon','얼굴 꾸미기':'toon','3D 나무':'tree','나무 그리기':'tree','수채화':'wash','수채화 이야기':'wash','먹 이야기':'muk','물길 잇기':'way','한지 화실':'han'},
  SHEET=[[/^나의 나무|^생태지도|한 해$|^사계절 영상/,'mine'],[/겨울눈/,'bud'],[/^오늘의 수업|^나만의 수업/,'les'],[/수수께끼/,'rdl'],[/빙고/,'bg'],[/소리 지도|^귀 기울이기/,'snd'],[/전시회|^이름표 쓰기/,'shw'],[/^활동지|^그림 카드|달력|^기념일/,'sht'],[/^숲 선물|^계절 초대장/,'gft'],[/^기록 보관함|^드라이브|^내 코드/,'kep'],[/편지 꾸러미/,'parcel'],[/카드 만들기|^무엇을 만들까요/,'kit'],[/장면 잇기/,'reel'],[/낙서 친구|^누가 말할까요/,'word'],[/모습이 바뀌는|^누가 달릴까요/,'run'],[/^누가 주인공/,'book'],[/이달의 생물/,'month'],[/^우리 새 도감/,'bird']];
-let last=null,box=null,btn=null,key=null,D=null,want=0,tm=0;
+let off=0,last=null,box=null,btn=null,key=null,D=null,want=0,tm=0;
 const shown=s=>{const e=Q(s);return e&&!e.hidden?e:null};
 /* [활동, 아이콘을 놓을 화면, 창인지] */
 function where(){
   if(document.querySelector('#film,#ivw,#shw,#hvp')||shown('#edit'))return null;
-  if(shown('#veil')){const s=Q('#sheet'),h=(s.querySelector('h2')||{}).textContent||'';if(s.querySelector('.hvb')||/지울까요/.test(h)){last=null;return null}const f=SHEET.find(x=>x[0].test(h.trim()));if(f)last=f[1];else if(s.querySelector('.lsc'))last='les';return last?[last,s,1]:null}
-  last=null;let e;
+  if(shown('#veil')){const s=Q('#sheet'),h=(s.querySelector('h2')||{}).textContent||'';if(s.querySelector('.hvb')||/지울까요/.test(h)){last=null;return null}const f=SHEET.find(x=>x[0].test(h.trim()));/* 아직 도움 영상이 없는 활동에서는 엉뚱한 영상을 권하지 않는다 */if(/^종이로 만나는 숲|^나무도감 들고|^숲의 조향사|^나의 향수|^향기 편지/.test(h.trim()))off=1;else if(f&&f[1]!=='sht')off=0;if(off){last=null;return null}if(f)last=f[1];else if(s.querySelector('.lsc'))last='les';return last?[last,s,1]:null}
+  last=null;off=0;let e;
   if(e=Q('#rdl'))return['rdl',e];if(e=Q('#cls'))return[e.classList.contains('mt')?'meet':'cls',e];if(e=Q('#play'))return[Play.type,e];
   if(e=Q('#mkr')){const r=ROOM.find(x=>e.classList.contains(x[0])),k=r?r[1]:NAME[(e.querySelector('.mkt b')||{}).textContent];return k?[k,e]:null}
   const m=document.body.dataset.mode;return m==='trip'?['trip',Q('.app')]:m==='free'?[inSea()?'sea':'free',Q('.app')]:null}

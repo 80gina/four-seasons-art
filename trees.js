@@ -126,4 +126,4 @@ function wire(sheet,first,on,raw){const gid=t=>raw&&BARK[t.id]&&t.old?t.id:'tr:'
     const L=q?find(q):ALL.filter(t=>t.p===last.p).sort((a,b)=>a.n.localeCompare(b.n,'ko'));box.innerHTML=`<h3>${q?(L.length?`찾은 나무 ${L.length}종`:'그 이름은 아직 없어요. 사진을 찍어 넣거나 닮은 나무를 골라 주세요'):`${PLACE[last.p][1]} · ${L.length}종`}</h3><div class="finds tr">${L.map(cell).join('')}</div>`;io=lazy(box)};
   let tm;inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(show,160)});
   sheet.querySelector('.tbc').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;e.stopPropagation();last.p=b.dataset.tp;inp.value='';sheet.querySelectorAll('[data-tp]').forEach(x=>x.setAttribute('aria-pressed',x===b));show()});show()}
-return{BUDS,ALL,PLACE,by,name,find,words,join,low,bar,wire,cho,WHEN,COL}})();
+return{TALE,FALL,FORM,BUDS,ALL,PLACE,by,name,find,words,join,low,bar,wire,cho,WHEN,COL}})();
