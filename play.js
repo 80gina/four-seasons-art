@@ -446,4 +446,4 @@ function film(g,t,len,o,art){if(!F||F.key!==o.play||t<F.t){ty=o.play.ty;baseK=o.
     if(!F.dr&&!F.last&&n>len*.8){F.last=1;P.rate=1;P.fl.forEach(f=>f.to=1);P.bf.forEach((b,i)=>fly(i,3))}if(!F.dr&&n>len*.86&&n<len*.89)P.wx=cl(P.wx+dt*1.3,-1,.7);step(dt)}
   g.setTransform(1,0,0,1,0,0);paint(g,1,art);g.setTransform(1,0,0,1,0,0);if(F.dr)K.title(g,t/len,len,o,.93,1);else K.title(g,t/len,len,{...o,shape:'vase'},.84,baseK==='pic'||isS()?1:0)}
 const endFilm=()=>{F=null;trc=0;lay=null;for(const k in LY)delete LY[k];cur=ptr=null};
-return{toy,pack,photo,open:(t,w)=>{way=w||'';return open(t)},film,plan,endFilm,get on(){return on},get S(){return P},get log(){return log},get tool(){return tool},get tr(){return TR},_:{commit,step,paint,pick,rebase}}})();
+return{toy,pack,photo,open:(t,w)=>{way=w||'';return open(t)},film,plan,endFilm,get on(){return on},get type(){return way==='class'?'cls':ty},get S(){return P},get log(){return log},get tool(){return tool},get tr(){return TR},_:{commit,step,paint,pick,rebase}}})();
