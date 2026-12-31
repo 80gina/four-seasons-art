@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>사계절 화첩 도움 영상</title>
+<meta name="claude:search" content="사계절 화첩 앱의 활동별 시연 영상 모음이에요. 활동을 고르면 처음부터 끝까지 해 보는 영상이 나오고, 단계를 누르면 그 장면으로 가요. 활동마다 40분 수업 순서, 대상별 방법, 물어볼 질문이 있어요. 자줏빛과 한지색으로 꾸민 사용 안내, 튜토리얼 페이지예요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#1d1216);--ink:light-dark(#33262b,#f3e8e2);--soft:light-dark(#6b565d,#cbb5ba);--wine:#6b2236;--head:light-dark(#6b2236,#f0b9c6);--paper:light-dark(#f5eee4,#2c1c22);--rose:light-dark(#f1dbdc,#4a2833);--line:light-dark(#e2d5c8,#4b353c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(22px,3.4vw,44px) max(16px,calc((100vw - 1180px)/2))}
+h1,h2,h3{font-family:'Gowun Dodum','Malgun Gothic',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,42px)}h2{font-size:clamp(26px,3.6vw,38px);color:var(--head)}h3{font-size:21px;color:var(--head);margin-bottom:12px}
+p{margin:0}button,a.go{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #d9798e;outline-offset:2px}
+header{background:var(--wine);color:#fff;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-bottom:18px!important}
+header p{color:#f3d9de;margin-top:6px}
+a.go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:#fff;color:#6b2236;font-weight:700;text-decoration:none}
+nav{background:var(--wine);color:#fff;margin-top:-1px;padding-top:1px!important;padding-bottom:20px!important;display:grid;gap:10px}
+nav div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav b{flex:0 0 52px;font-weight:400;color:#f3d9de}
+nav button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #b77d8b;background:none;color:#fff}
+nav button[aria-pressed=true]{background:#f6d9de;color:#4d1525;border-color:#f6d9de;font-weight:700}
+#top{display:grid;gap:8px;margin-bottom:18px}
+#top p{max-width:46em}#top small{font-size:15px;color:var(--soft)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#f5eee4;border-radius:14px}
+video.tall{width:min(100%,calc(86vh*9/16),500px);aspect-ratio:9/16;margin-inline:auto;border-radius:14px}
+#msg{min-height:26px;font-size:15px;color:var(--soft);margin-top:6px}
+#steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+#steps button{display:grid;gap:8px;align-content:start;width:100%;height:100%;text-align:start;background:none;border:0;padding:0;color:inherit}
+#steps i{display:block;aspect-ratio:3/4;border-radius:12px;box-shadow:0 0 0 3px var(--line)}
+#steps .on i{box-shadow:0 0 0 4px var(--head)}
+#steps b{display:block;color:var(--head);font-size:17px}#steps span{font-size:15px;line-height:1.5}
+.lesson{background:var(--paper)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 44px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.flow li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px}
+.flow i{font:700 20px/1.5 'Noto Sans KR',sans-serif;color:var(--head)}
+dl{margin:0;display:grid;gap:10px}dt{font-weight:700;color:var(--head)}dd{margin:0}
+.ask{align-self:start;background:var(--rose);border-radius:14px;padding:20px 22px}.ask ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}video{border-radius:0;width:100vw;margin-inline:-16px}video.tall{width:min(100%,calc(86vh*9/16));margin-inline:auto;border-radius:14px}#steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}nav b{flex-basis:100%}nav button{padding:0 13px;font-size:15px}a.go{width:100%;justify-content:center}}
+</style></head><body>
+<header class="band"><div><h1>도움 영상</h1><p>활동을 고르고, 영상을 보며 따라 해 보세요.</p></div><a class="go" href="../">화첩으로 돌아가기</a></header>
+<nav class="band" id="pick" aria-label="활동 고르기"></nav>
+<main>
+<section class="band" id="view"><div id="top"></div><video id="v" controls playsinline preload="metadata"></video><p id="msg" role="status"></p>
+<h3 id="how">따라 하는 순서</h3><ol id="steps"></ol></section>
+<section class="band lesson" id="les"></section>
+</main>
+<footer class="band">2026년 12월 30일 화면으로 찍었어요. 앱이 새로워지면 단추 자리가 조금 다를 수 있어요.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),v=$('v'),IN=d=>d.intro??2.4;
+let D=[],cur=null,full={},want=0;
+const say=t=>$('msg').textContent=t;
+/* 원하는 장면으로 바로 못 가는 곳에서는 영상을 통째로 받아 둔다 */
+async function whole(k){
+  if(full[k])return full[k];
+  const r=await fetch('v/'+k+'.mp4');if(!r.ok)throw 0;
+  const R=r.body.getReader(),P=[];let g=0;
+  for(;;){const{done,value}=await R.read();if(done)break;P.push(value);g+=value.length;if(cur.k===k)say('영상을 받고 있어요. '+(g/1048576).toFixed(1)+'MB')}
+  return full[k]=URL.createObjectURL(new Blob(P,{type:'video/mp4'}));
+}
+const ready=()=>new Promise(r=>v.readyState>0?r():v.addEventListener('loadedmetadata',r,{once:true}));
+async function swap(k,t){const u=await whole(k);if(cur.k!==k)return;v.src=u;await ready();v.currentTime=t;say('')}
+async function go(i){
+  const k=cur.k,t=IN(cur)+cur.steps[i][0]+.35,my=++want;
+  $('v').scrollIntoView({block:'nearest'});
+  v.play().catch(()=>{});
+  await ready();if(my!==want||cur.k!==k)return;
+  v.currentTime=t;
+  setTimeout(async()=>{if(my!==want||cur.k!==k||v.currentTime>t-1)return;try{await swap(k,t);v.play().catch(()=>{})}catch(e){say('이 장면으로 바로 못 갔어요. 영상을 처음부터 봐 주세요.')}},900);
+}
+v.addEventListener('error',()=>{if(!cur||v.src.startsWith('blob:'))return;swap(cur.k,0).catch(()=>say('영상을 불러오지 못했어요. 인터넷을 확인하고 새로 고쳐 주세요.'))});
+v.addEventListener('timeupdate',()=>{if(!cur)return;let n=-1;cur.steps.forEach((s,i)=>{if(v.currentTime>=IN(cur)+s[0])n=i});document.querySelectorAll('#steps li').forEach((e,i)=>e.classList.toggle('on',i===n))});
+function show(k){
+  const d=D.find(x=>x.k===k)||D[0];if(cur===d)return;cur=d;want++;say('');
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===d.k));
+  const m=Math.floor(d.len/60),s=d.len%60;
+  $('top').innerHTML=`<h2>${E(d.n)}</h2><p>${E(d.what)}</p><small>영상 ${m?m+'분 ':''}${s}초, ${d.snd?'소리가 나요':'소리가 없는 영상이에요'}</small>`;
+  v.pause();v.poster='img/'+d.k+'.jpg';v.src='v/'+d.k+'.mp4';v.setAttribute('aria-label',d.n+(d.tall?' 감상 영상':' 시연 영상'));v.classList.toggle('tall',!!d.tall);$('how').textContent=d.tall?'영상 속 장면':'따라 하는 순서';
+  $('steps').innerHTML=d.steps.map((x,i)=>`<li><button data-i="${i}"><i style="background:url(img/${d.k}-steps.jpg) ${100*i/(d.steps.length-1)}% 0/${100*d.steps.length}% 100%"></i><span><b>${i+1}. ${E(x[1])}</b>${E(x[2])}</span></button></li>`).join('');
+  $('les').innerHTML=`<div class="two"><div><h3>40분 수업으로 하기</h3><ol class="flow">${d.flow.map(f=>`<li><i>${E(f[0])}</i><div><b>${E(f[1])}</b><br>${E(f[2])}</div></li>`).join('')}</ol></div>
+<div><h3>대상에 맞게</h3><dl>${d.ages.map(a=>`<div><dt>${E(a[0])}</dt><dd>${E(a[1])}</dd></div>`).join('')}</dl></div>
+<div><h3>준비와 도움말</h3><dl>${d.info.filter(Boolean).map(x=>{const[a,b]=x.split(': ');return`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`}).join('')}<div><dt>배우는 것</dt><dd>${E(d.learn)}</dd></div>${d.tips.map(t=>`<div><dt>${E(t[0])}</dt><dd>${E(t[1])}</dd></div>`).join('')}</dl></div>
+<div class="ask"><h3>이렇게 물어보세요</h3><ul>${d.ask.map(q=>`<li>${E(q)}</li>`).join('')}</ul></div></div>`;
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(location.hash==='#'+b.dataset.k)show(b.dataset.k);else location.hash=b.dataset.k;if(innerWidth<761)setTimeout(()=>$('view').scrollIntoView(),60)}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;
+  $('pick').innerHTML=[...new Set(D.map(d=>d.g))].map(g=>`<div><b>${E(g)}</b>${D.filter(d=>d.g===g).map(d=>`<button data-k="${d.k}">${E(d.n)}</button>`).join('')}</div>`).join('');
+  show(location.hash.slice(1));if(location.hash&&innerWidth<761)setTimeout(()=>$('view').scrollIntoView(),120)}).catch(()=>say('내용을 불러오지 못했어요. 새로 고쳐 주세요.'));
+}
+</script></body></html>
