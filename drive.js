@@ -73,4 +73,6 @@ function ask(){open(`<h2>내 코드 넣기</h2><p>선생님이 준 코드를 넣
 const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='image/*,video/*,audio/*,.pdf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.json';inp.hidden=true;document.body.append(inp);
 inp.onchange=async()=>{const F=[...inp.files];inp.value='';let n=0,w='';for(const f of F){const r=await add(f,f.name,pickAct||ACT[0]);if(r)w=r;else n++}say(w?`${n?n+'개를 보내요. ':''}${WHY[w]}`:`${n}개를 보내고 있어요`,w?4200:2400)};
 const line=()=>on?(code?`${code} 코드로 저장해요`:'내 코드 넣고 드라이브에 저장'):'';
-return{hub,save,line,get on(){return on},_:{actOf,known,get Q(){return Q},add,pump}}})();
+/* 안내 글: 코드를 넣은 기기에서는 저장이 드라이브로도 가므로 말을 다르게 한다 */
+const note=(alone,both)=>on&&code?both:alone;
+return{hub,save,line,note,get on(){return on},_:{actOf,known,get Q(){return Q},add,pump}}})();

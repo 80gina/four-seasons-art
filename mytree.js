@@ -61,7 +61,7 @@ function tree(id){const t=trees.find(x=>x.id===id);if(!t)return hub();const V=of
   <button class="tnext" data-m="shoot">${ic(I.cam)} 오늘 ${S[now]} 모습 찍기</button>
   <div class="kinds mtk"><button data-m="map"><b>생태지도</b>나무와 이웃을 한눈에</button>${V.length?'<button data-m="year"><b>사계절 영상</b>사진이 그림으로 번져요</button>':''}${V.length>1?'<button data-m="play"><b>한 해 넘겨 보기</b>같은 자리의 사진만</button>':''}<button data-m="grow"><b>나이 먹는 나무</b>이 나무의 한 살과 백 살</button></div>
   ${V.length?`<h3>모든 기록 ${V.length}번</h3><div class="mta">${V.slice().reverse().map(v=>`<button data-m="visit" data-v="${esc(v.id)}"><img src="${v.th}" alt="">${day(v.at)}</button>`).join('')}</div>`:''}
-  <div class="wrap mtb">${V.length?'<button class="btn" data-m="file">파일로 간직하기</button>':''}<button class="btn" data-m="edit">나무 정보</button></div>${V.length?'<p class="sub">사진은 이 기기에만 있어요. 계절마다 파일로도 간직해 두세요.</p>':''}`,hub,1);
+  <div class="wrap mtb">${V.length?'<button class="btn" data-m="file">파일로 간직하기</button>':''}<button class="btn" data-m="edit">나무 정보</button></div>${V.length?`<p class="sub">${Drive.note('사진은 이 기기에만 있어요.','사진은 이 기기에 있어요. 저장하거나 파일로 간직하면 선생님 드라이브에도 들어가요.')} 계절마다 파일로도 간직해 두세요.</p>`:''}`,hub,1);
   on((m,v)=>({visit:()=>visit(v),shoot:()=>shoot(t),play:()=>play(t),map:()=>EcoMap.page(()=>tree(t.id),t.id),year:()=>year(t),grow:()=>Grow.page(t.sp,()=>tree(t.id)),file:()=>out(t),edit:()=>form(t)})[m]())}
 
 /* ---------- 찍기: 첫 사진과 같은 자리에서 ---------- */

@@ -1,5 +1,5 @@
 /* 기록 보관함: 이 기기에만 있는 사진·일지·그림·숲을 파일 하나로 간직하고, 다른 기기에서 다시 합친다.
-   불러올 때 이미 있는 기록은 지우거나 바꾸지 않는다. 파일은 인터넷으로 보내지 않는다.
+   불러올 때 이미 있는 기록은 지우거나 바꾸지 않는다. 파일은 학생 코드를 넣은 기기에서만 드라이브로도 보낸다.
    파일 {app:'sagye-all', v:1, at, ls:{저장 이름:값}, now:지금 그림, garden:꽃밭·꽃다발, mine:[사진], trees:[나무], visits:[방문]} */
 window.Keep=(function(){
 const q=s=>document.querySelector(s),DAY=864e5,MAXOLD=1000,LS=/^sagye(Past|Play|Class|Inv|Place|Who|Qr|BudFilm|BudChar|Bingo|Sound|MyLesson|Cal|(Diary|Cards)[A-Z][a-z]{2} [A-Z][a-z]{2} \d{2} \d{4})$/;
@@ -34,7 +34,7 @@ const list=C=>`<div class="kpl">${C.map(([n,c,u])=>`<span><b>${c}${u}</b>${n}</s
 let busy=false;
 async function hub(){open('<h2>기록 보관함</h2><p id="kpw">이 기기의 기록을 모으고 있어요.</p>');let o=null;try{o=await gather()}catch(e){console.error(e)}if(!q('#kpw')||q('#veil').hidden)return;
   const RN=await Reel.count().catch(()=>0),C=o?count(o):[],K=J('sagyeKept',null),b=o&&C.length?blobOf(o):null;
-  open(`<h2>기록 보관함</h2><p>기록은 지금 쓰는 이 기기 안에만 있어요. 휴대폰을 바꾸거나 인터넷 기록을 지우면 사라질 수 있으니 파일로 간직해 주세요.</p>${!o?'<p class="kpe">사진을 읽지 못해서 파일을 만들지 않았어요. 화면을 새로고침하고 다시 열어 주세요.</p>':C.length?list(C):'<p class="kpe">아직 간직할 기록이 없어요. 숲에서 만난 것을 먼저 담아 볼까요?</p>'}${b?`<button class="tnext" data-kp="out">모두 간직하기<small>파일 하나, 약 ${mb(b.size)}</small></button>`:''}<button class="btn kpi" data-kp="in">간직한 파일 불러오기</button><p class="sub">${K&&K.at?`마지막으로 간직한 날은 ${day(K.at)}이에요. `:''}파일에는 찍은 사진과 적은 이름, 글이 들어 있어요. 인터넷으로 보내지 않아요.${RN?' 「장면 잇기」에 담은 영상은 커서 들어가지 않으니, 이어 만든 영상을 따로 저장해 주세요.':''}</p>`);
+  open(`<h2>기록 보관함</h2><p>${Drive.note('기록은 지금 쓰는 이 기기 안에만 있어요.','기록은 지금 쓰는 이 기기 안에 있어요. 선생님 드라이브에는 저장을 누른 것만 모여요.')} 휴대폰을 바꾸거나 인터넷 기록을 지우면 사라질 수 있으니 파일로 간직해 주세요.</p>${!o?'<p class="kpe">사진을 읽지 못해서 파일을 만들지 않았어요. 화면을 새로고침하고 다시 열어 주세요.</p>':C.length?list(C):'<p class="kpe">아직 간직할 기록이 없어요. 숲에서 만난 것을 먼저 담아 볼까요?</p>'}${b?`<button class="tnext" data-kp="out">모두 간직하기<small>파일 하나, 약 ${mb(b.size)}</small></button>`:''}<button class="btn kpi" data-kp="in">간직한 파일 불러오기</button><p class="sub">${K&&K.at?`마지막으로 간직한 날은 ${day(K.at)}이에요. `:''}파일에는 찍은 사진과 적은 이름, 글이 들어 있어요. ${Drive.note('인터넷으로 보내지 않아요.','「모두 간직하기」를 누르면 이 파일이 선생님 드라이브의 내 폴더에도 저장돼요.')}${RN?' 「장면 잇기」에 담은 영상은 커서 들어가지 않으니, 이어 만든 영상을 따로 저장해 주세요.':''}</p>`);
   q('#sheet').onclick=async e=>{const x=e.target.closest('[data-kp]');if(!x||busy)return;if(x.dataset.kp==='in')return inp.click();busy=true;try{await out(b)}finally{busy=false}}}
 async function out(b){const d=new Date(),n=`사계절화첩-기록-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   window.Drive&&Drive.save(b,n,'기록 보관함');
