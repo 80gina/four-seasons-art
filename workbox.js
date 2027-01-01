@@ -2,7 +2,7 @@
    숲 꾸미기에 놓거나 활동지로 만든다. 그림은 모두 이 기기 안에서만 그린다 */
 window.Box=(()=>{
 const{img,mk,trim,url}=Works,$=s=>document.querySelector(s),S=Sheets,BT='"Gowun Batang","Batang",serif',INK='#3f372f',SOFT='#6f6559';
-const PIC=['wash','book','word','month','lens','atlas','run','mail','han','mtf','play'];
+const PIC=['wash','book','word','month','lens','atlas','run','mail','han','mtf','mdw','play'];
 /* ---------- 꺼낼 수 있는 것들. {id,n,th 작은 그림,big 큰 그림,put 숲에 놓기,line 밑그림} ---------- */
 const canv=async(src,z=900)=>{const i=await img(src);if(!i||!i.width)return null;const k=Math.min(z/Math.max(i.width,i.height),/^data:image\/svg/.test(src)?9:1),c=mk(i.width*k,i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c};
 const cut=async(src,z)=>{const c=await canv(src,z);return c&&(trim(c,z||900,4)||c)};
@@ -63,7 +63,7 @@ const garden=()=>{const now=Object.values(st.crit||Stage.critNow()||{}).reduce((
 
 /* ---------- 밑그림 ---------- */
 const small=(m,n)=>{const q=Math.min(1,n/Math.max(m.width,m.height)),a=mk(m.width*q,m.height*q),g=a.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(m,0,0,a.width,a.height);return a};
-async function lineWork(o){if(o.kind==='mtf'){const c=await Atelier.line(o);if(c)return c}if(o.kind==='wash'&&o.ex&&Array.isArray(o.ex.items)){const A=[];for(const q of o.ex.items)A.push(q.k==='pic'?{...q,im:await img(q.src)}:q);try{if(A.length)return Wash.line(A)}catch(e){console.error(e)}}return null}
+async function lineWork(o){if(o.kind==='mtf'||o.kind==='mdw'){const c=await(o.kind==='mtf'?Atelier:Meadow).line(o);if(c)return c}if(o.kind==='wash'&&o.ex&&Array.isArray(o.ex.items)){const A=[];for(const q of o.ex.items)A.push(q.k==='pic'?{...q,im:await img(q.src)}:q);try{if(A.length)return Wash.line(A)}catch(e){console.error(e)}}return null}
 /* 그림 한 장을 활동지에 쓸 재료로: 완성 그림, 밑그림, 많이 쓰인 색 */
 const memo=new Map();async function stuff(x){if(memo.has(x.id))return memo.get(x.id);const im=await x.big();if(!im)return null;const d=await S.draft(small(im,x.k==='tree'?150:x.k==='toon'?300:420).toDataURL('image/png')),l=x.line&&await x.line(),r={n:x.n,k:x.k,im,line:l||d&&d.line||im,pal:d?d.pal:[]};if(memo.size>14)memo.delete(memo.keys().next().value);memo.set(x.id,r);return r}
 

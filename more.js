@@ -15,6 +15,7 @@ const T={book:['그림책 주인공으로','사계절 이야기를 이끌어요'
  run:['달리기 시키기','연필, 찰흙, 종이로 바뀌며 달려요','c',async x=>{const h=await hero(x);return h&&Dash.with(h)}],
  toon:['캐릭터로 살리기','입체가 되어 걷고 춤춰요','c',async x=>{const h=await hero(x);return h&&Toon.open(h)}],
  mtf:['스물일곱 가지 스타일로','잎 속 숲, 생명의 나무가 돼요','c',async x=>{const c=await x.big();return c&&Atelier.with({id:x.id||Works.uid(),kind:'cut',n:x.n,src:url(c)})}],
+ mdw:['들꽃 꽃밭에 놓기','수채화 들꽃 사이에 서요','c',x=>Meadow.with(x)],
  wash:['수채화 이야기에 넣기','물감으로 바뀌어 종이에 앉아요','c',x=>Wash.with(x)],
  muk:['먹 이야기에 넣기','먹빛으로 바뀌어요','c',x=>Wash.with(x,'ink')],
  grow:['색연필로 피는 꽃에','색연필 그림으로 바뀌어요','i',x=>Play.with(x,'grow')],
@@ -26,7 +27,7 @@ const T={book:['그림책 주인공으로','사계절 이야기를 이끌어요'
  sheet:['활동지로 만들기','색칠, 퍼즐, 글쓰기 여덟 가지','a',(x,b)=>Box.make([x],b)],
  kit:['카드로 만들기','생태 카드와 색칠 카드','a',async x=>{if(x.o)return Kit.open(x.o.id);if(x.m)return Kit.open('m'+x.m.id);return Kit.with(x)}],
  bring:['내 숲 그림에 놓기','지금 그림 속 숲으로 가요','b',(x,b)=>x.put?x.put(b):Box.stand(x)]};
-const url1=c=>flat(c).toDataURL('image/jpeg',.88),ORDER=['book','word','run','toon','mtf','wash','muk','grow','door','month','mail','lens','reel','sheet','kit','bring'];
+const url1=c=>flat(c).toDataURL('image/jpeg',.88),ORDER=['book','word','run','toon','mdw','mtf','wash','muk','grow','door','month','mail','lens','reel','sheet','kit','bring'];
 function fits(k,x,cut){const w=T[k][2];if(x.o&&x.o.kind===({wash:'wash',muk:'wash',grow:'play',door:'play'}[k]||k))return false;if(x.o&&k==='kit'&&!Kit.can(x.o))return false;return w==='a'||w==='b'||(w==='c'?cut:w==='s'?!cut:w==='i'?cut&&/^[abtilspmw]:/.test(x.id||''):w==='l'?cut&&/^(bird|bug|toon|animal)$/.test(x.k):cut&&/^(tree|leaf|flower|fld|bark)$/.test(x.k))}
 /* x는 자료 상자의 한 칸 {id,n,k,big,put,o 작품,m 사진}. back은 돌아갈 자리 */
 async function open1(x,back){const c=await x.big();if(!c)return say('이 그림은 읽지 못했어요');const cut=cutout(c),L=ORDER.filter(k=>fits(k,x,cut)),again=()=>open1(x,back),z=Math.min(1,520/Math.max(c.width,c.height)),p=mk(c.width*z,c.height*z);p.getContext('2d').drawImage(c,0,0,p.width,p.height);

@@ -3,9 +3,10 @@
 window.Tips=(function(){
 const Q=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SITE='https://80gina.github.io/four-seasons-art/help/',out=!!window.claude,PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>';
 /* 그림판 이름과 창 제목으로 활동을 알아본다 */
-const ROOM=[['atz','mtf'],['atl','atlas'],['lens','lens'],['mon','month'],['dsh','run'],['mail','parcel'],['wdr','word'],['bk','book'],['rel','reel'],['bg','bg'],['ls','snd']],
+const ROOM=[['mdw','mdw'],['owl','owl'],['atz','mtf'],['atl','atlas'],['lens','lens'],['mon','month'],['dsh','run'],['mail','parcel'],['wdr','word'],['bk','book'],['rel','reel'],['bg','bg'],['ls','snd']],
  NAME={'캐릭터 살리기':'toon','캐릭터 그리기':'toon','눈 붙이기':'toon','얼굴 꾸미기':'toon','3D 나무':'tree','나무 그리기':'tree','수채화':'wash','수채화 이야기':'wash','먹 이야기':'muk','물길 잇기':'way','한지 화실':'han'},
- SHEET=[[/^나의 나무|^생태지도|한 해$|^사계절 영상/,'mine'],[/겨울눈/,'bud'],[/^오늘의 수업|^나만의 수업/,'les'],[/수수께끼/,'rdl'],[/빙고/,'bg'],[/소리 지도|^귀 기울이기/,'snd'],[/전시회|^이름표 쓰기/,'shw'],[/^활동지|^그림 카드|달력|^기념일/,'sht'],[/^숲 선물|^계절 초대장/,'gft'],[/^기록 보관함|^드라이브|^내 코드/,'kep'],[/^작품과 도감으로|^어떤 활동지로/,'sht'],[/^작품과 도감에서|^어떻게 세울까요/,'free'],[/편지 꾸러미/,'parcel'],[/카드 만들기|^무엇을 만들까요/,'kit'],[/장면 잇기/,'reel'],[/낙서 친구|^누가 말할까요/,'word'],[/모습이 바뀌는|^누가 달릴까요/,'run'],[/^누가 주인공/,'book'],[/이달의 생물/,'month'],[/^우리 새 도감/,'bird'],[/^종이로 만나는 숲/,'ppr'],[/^나무도감 들고/,'fld'],[/^누구를 그릴까요|^스물일곱 가지 모습|^색칠 그림$/,'mtf'],[/^숲의 조향사|^나의 향수|^향기를 잃은/,'pf']];
+ SHEET=[[/^나의 나무|^생태지도|한 해$|^사계절 영상/,'mine'],[/겨울눈/,'bud'],[/^오늘의 수업|^나만의 수업/,'les'],[/수수께끼/,'rdl'],[/빙고/,'bg'],[/소리 지도|^귀 기울이기/,'snd'],[/전시회|^이름표 쓰기/,'shw'],[/^활동지|^그림 카드|달력|^기념일/,'sht'],[/^숲 선물|^계절 초대장/,'gft'],[/^기록 보관함|^드라이브|^내 코드/,'kep'],[/^작품과 도감으로|^어떤 활동지로/,'sht'],[/^작품과 도감에서|^어떻게 세울까요/,'free'],[/편지 꾸러미/,'parcel'],[/카드 만들기|^무엇을 만들까요/,'kit'],[/장면 잇기/,'reel'],[/낙서 친구|^누가 말할까요/,'word'],[/모습이 바뀌는|^누가 달릴까요/,'run'],[/^누가 주인공/,'book'],[/이달의 생물/,'month'],[/^우리 새 도감/,'bird'],[/^종이로 만나는 숲|^편지 띠|편지 띠$|^활동지 묶는/,'ppr'],[/^꽃밭에 데려오기/,'mdw'],[/^무늬 친구/,'owl'],[/^나무도감 들고/,'fld'],[/^누구를 그릴까요|^스물일곱 가지 모습|^색칠 그림$/,'mtf'],[/^숲의 조향사|^나의 향수|^향기를 잃은/,'pf']];
+/* 도움 영상을 아직 만들지 않은 활동. 영상을 올리면 여기서 뺀다 */const WAIT=['mdw','owl'];
 let last=null,box=null,btn=null,key=null,D=null,want=0,tm=0;
 const shown=s=>{const e=Q(s);return e&&!e.hidden?e:null};
 /* [활동, 아이콘을 놓을 화면, 창인지] */
@@ -20,7 +21,7 @@ function where(){
 const HARD='button,a,input,select,textarea,label,[data-h],.pill>*,.seal';
 function free(x,y,z){for(const[a,b]of[[0,0],[.5,0],[1,0],[0,.5],[.5,.5],[1,.5],[0,1],[.5,1],[1,1]])for(const e of document.elementsFromPoint(x+a*z,y+b*z)){if(btn.contains(e)||e.id==='say')continue;if(e.closest(HARD)&&e.closest(HARD)!==btn)return false;if([...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))return false}return true}
 function place(e,sheet){const r=e.getBoundingClientRect(),z=btn.offsetWidth||46,x=Math.min(innerWidth,r.right)-z-10,b=Math.min(innerHeight,r.bottom)-z-10;let y=b,X=x;if(!sheet)scan:for(let q=x;q>r.left+r.width*.4;q-=14)for(let t=b;t>r.top+r.height*(q===x?.3:.6);t-=7)if(free(q,t,z)){y=t;X=q;break scan}btn.style.left=X+'px';btn.style.top=y+'px'}
-function look(){tm=0;const w=where();document.querySelectorAll('.sheet.hvs').forEach(e=>{if(!w||w[1]!==e)e.classList.remove('hvs')});key=w&&w[0];if(!w){btn.hidden=true;return}
+function look(){tm=0;const w=where();document.querySelectorAll('.sheet.hvs').forEach(e=>{if(!w||w[1]!==e)e.classList.remove('hvs')});key=w&&w[0];if(!w||WAIT.includes(key)){key=null;btn.hidden=true;return}
   btn.hidden=false;if(w[2])w[1].classList.add('hvs');if(out)btn.href=SITE+'#'+key;place(w[1],w[2])}
 const soon=(t=120)=>{if(!tm)tm=setTimeout(look,t)};
 /* ---------- 영상 창 ---------- */

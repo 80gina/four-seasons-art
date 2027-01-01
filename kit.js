@@ -5,7 +5,7 @@ const{cl,mk,img}=Works,S=Sheets,T=(...a)=>S.T(...a),K=300/25.4,B='"Gowun Batang"
 const PARTS=[['pair','생태 카드와 색칠 카드','왼쪽은 완성 그림, 오른쪽은 물감으로 칠하는 밑그림'],['step','따라 그리기 카드','옅은 선부터 네 걸음으로 그려요'],['cal','달력 카드','이번 달 달력과 숲에서 할 일'],['post','엽서와 스티커','오려 쓰는 엽서 두 장과 스티커 여섯 장'],['guide','표지와 설명지','꾸러미 표지, 준비물, 쓰는 순서']];
 const ASK={toon:['이름을 지어 주세요','무엇을 좋아하나요?','어디에 사나요?'],tree:['잎은 어떤 모양인가요?','껍질을 만지면 어떤가요?','누가 찾아오나요?'],wash:['어떤 생물이 보이나요?','어떤 소리가 날까요?','다음에는 무슨 일이 생길까요?'],leaf:['가장자리는 매끈한가요, 톱니인가요?','잎맥은 어떻게 뻗었나요?','어떤 냄새가 나나요?'],flower:['꽃잎은 몇 장인가요?','누가 찾아오나요?','어떤 냄새가 나나요?'],etc:['어떤 색과 무늬가 있나요?','무엇을 하고 있나요?','어디에서 만났나요?']};
 let L=[],on=[],V={parts:['pair','guide'],by:'',t:'',note:{},ym:null};
-const can=o=>!['book','word','month','lens','atlas','run','mail','mtf','han'].includes(o.kind);/* 도감에서 바로 온 그림 */let EX=[];
+const can=o=>!['book','word','month','lens','atlas','run','mail','mtf','mdw','han'].includes(o.kind);/* 도감에서 바로 온 그림 */let EX=[];
 const load=async()=>{const w=await Works.all(),m=Object.values(mine).filter(f=>f.src&&!f.sample&&!SAMPLE.some(s=>s.src===f.src||s.id===f.id)).sort((a,b)=>(b.at||0)-(a.at||0));L=[...EX,...w.filter(can).map(o=>({id:o.id,n:o.n,src:o.src,k:o.kind,ex:o.ex})),...m.map(f=>({id:'m'+f.id,n:f.n||'이름 모를 친구',src:f.src,k:f.kind}))]};
 const kind=k=>({toon:'내가 만든 친구',tree:'나의 나무',wash:'내가 그린 숲',leaf:'잎',flower:'꽃'}[k]||'숲에서 만난 친구');
 async function open1(id){try{Object.assign(V,JSON.parse(localStorage.getItem('sagyeKit')||'{}'))}catch(_){}V.note=V.note||{};await load();on=id?[id]:on.filter(i=>L.some(o=>o.id===i));pick()}
