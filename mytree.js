@@ -22,8 +22,8 @@ function page(html,back,wide){open(html);backTo=back;if(wide)$q('#sheet').classN
 const on=f=>{$q('#sheet').onclick=e=>{const b=e.target.closest('[data-m]');if(b)f(b.dataset.m,b.dataset.v,b)}};
 const ring=(t,sm)=>{const F=four(t),now=seaOf(Date.now());return`<div class="mts${sm?' sm':''}">${S.map((n,i)=>{const v=F[i];return sm?`<i class="${v?'':'no'}">${v?`<img src="${v.th}" alt="">`:n[0]}</i>`:`<button data-m="${v?'visit':'shoot'}" data-v="${v?v.id:i}" class="s${i}${v?'':i===now?' now':' no'}">${v?`<img src="${v.th}" alt="${n} 모습">`:`<i>${i===now?ic(I.cam):''}</i>`}<b>${n}</b><small>${v?day(v.at).replace(/^\d+년 /,''):i===now?'지금 찍어요':'기다려요'}</small>${v&&v.crit.length?`<em>${v.crit.length}</em>`:''}</button>`}).join('')}</div>`};
 
-async function hub(){if(!here){page('<h2>나의 나무</h2><p id="mload">기록을 불러오고 있어요.</p>',null);await load();if(!$q('#mload')||$q('#veil').hidden)return}
-  page(`<h2>나의 나무</h2><p>한 그루를 정해 봄, 여름, 가을, 겨울에 다시 찾아가요. 같은 자리에서 찍고, 그날 만난 새와 곤충도 적어요.</p>
+async function hub(bar){if(!here){page('<h2>나의 나무</h2><p id="mload">기록을 불러오고 있어요.</p>',null);await load();if(!$q('#mload')||$q('#veil').hidden)return}
+  page(`<h2>나의 나무</h2>${bar===1?Woods.bar("mine"):""}<p>한 그루를 정해 봄, 여름, 가을, 겨울에 다시 찾아가요. 같은 자리에서 찍고, 그날 만난 새와 곤충도 적어요.</p>
   ${trees.length?`<div class="mtl">${trees.map(t=>`<button data-m="tree" data-v="${esc(t.id)}"><b>${esc(t.n)}</b><small>${esc(t.place||'')}</small>${ring(t,1)}</button>`).join('')}</div>`:''}
   <button class="tnext" data-m="new">${trees.length?'나무 한 그루 더 정하기':'나의 나무 정하기'}</button><div class="kinds mtk">${trees.length?'<button data-m="map"><b>생태지도</b>나무와 이웃을 한눈에</button>':''}<button data-m="grow"><b>나이 먹는 나무</b>한 살에서 백 살까지</button></div><button class="tskip" data-m="load">간직한 파일 불러오기</button>`,null);
   on((m,v)=>m==='tree'?tree(v):m==='new'?form():m==='map'?EcoMap.page(hub):m==='grow'?Grow.page('',hub):inFile.click())}

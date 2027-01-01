@@ -1,4 +1,4 @@
-/* 숲 스타일 공방의 붓: 짜임이 저마다 다른 그림 열두 가지.
+/* 숲 스타일 공방의 붓: 짜임이 저마다 다른 그림 열두 가지. 열다섯 가지는 motif2.js에 더 있다.
    그림은 모두 여기서 새로 그린다. 같은 스타일, 철, 번호면 언제나 같은 그림이 나온다.
    build()가 그릴 일을 차례로 늘어놓고, 그 차례대로 그리면 그림이 자라나는 영상이 된다. */
 window.Motif=(function(){
@@ -216,4 +216,6 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),1
 function build(k,s,no,F,line){const Q=[],base=hash(k)^Math.imul(no,2654435761)^(k==='rows'?0:0);sd=base;const was=LN;LN=!!line;try{S[k]((f=>Q.push(f)),PAL[s],F.filter(Boolean))}finally{LN=was}
  return{n:Q.length,line:!!line,step(g,i){const L=LN,o=sd;LN=!!line;sd=base^Math.imul(i+1,0x9E3779B1);g.save();g.lineJoin='round';g.lineCap='round';try{Q[i](g)}finally{g.restore();LN=L;sd=o}}}}
 function draw(k,s,no,F,line){const c=mk(W,H),g=c.getContext('2d'),B=build(k,s,no,F,line);for(let i=0;i<B.n;i++)B.step(g,i);return c}
-return{KINDS,KK,W,H,PAL,build,draw}})();
+/* motif2.js가 같은 붓으로 짜임을 더 보탠다 */
+const _={get LN(){return LN},set OC(v){OC=v},S,INK,R,rr,pk,ri,hx,tn,mx,pt,ln,at,P,circ,smooth,torn,leafP,leaf,sprig,bloom,ring,stalk,wing,gull,house,tree,pal,body,dark,edges,duo,ground,wash,grain,speck,hill};
+return{KINDS,KK,W,H,PAL,build,draw,add(k,n,d,f){KINDS.push([k,n,d]);KK.push(k);S[k]=f},_}})();
