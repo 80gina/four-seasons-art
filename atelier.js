@@ -92,7 +92,7 @@ const tx=(g,t,x,y,z,w=700)=>{g.font=`${w} ${z}px ${BT}`;g.fillStyle=INK;g.textAl
 async function print(){if(!AR)return;say('색칠 그림을 그리고 있어요',1500);await fontOk();await wait(40);if(!b)return;const T=b.t||nameOf(),P=[],w=180,h=240,x=15,L=M.draw(b.k,b.s,b.no,F,true);
  {const[c,g]=Sheets.page(210,297);tx(g,T,105,18,8.5);g.imageSmoothingQuality='high';g.drawImage(L,x,30,w,h);g.strokeStyle='#8a7b6a';g.lineWidth=.3;g.strokeRect(x,30,w,h);tx(g,'이름:                                        색칠한 날:                                   ',105,283,4.6,400);P.push(c)}
  {const[c,g]=Sheets.page(210,297);tx(g,T,105,18,8.5);g.imageSmoothingQuality='high';g.drawImage(AR,x,30,w,h);P.push(c)}
- Sheets.show('색칠 그림',P,'숲스타일-색칠그림',print,'A4 세로로 인쇄해요. 1쪽은 색칠할 그림, 2쪽은 완성 그림이에요. 본보기를 보지 않고 내 색으로 칠해도 좋아요.')}
+ Sheets.show('색칠 그림',P,'숲스타일-색칠그림',close,'A4 세로로 인쇄해요. 1쪽은 색칠할 그림, 2쪽은 완성 그림이에요. 본보기를 보지 않고 내 색으로 칠해도 좋아요.')}
 /* 같은 친구, 열두 가지 스타일 한 장 */
 async function all(){if(!AR)return;say('열두 가지를 그리고 있어요',2600);await fontOk();await wait(40);if(!b)return;const X=b,c=mk(1500,1830),g=c.getContext('2d');g.fillStyle='#fbf5e8';g.fillRect(0,0,1500,1830);tx(g,b.t||`${b.f.map(x=>x.n).join(', ')}의 열두 가지 모습`,750,70,54);g.imageSmoothingQuality='high';
  for(let i=0;i<12;i++){const k=M.KK[i],d=M.draw(k,b.s,b.no,F),x=42+(i%4)*360,y=90+(i/4|0)*570;const e=coat(d);g.save();g.shadowColor='rgba(70,50,30,.3)';g.shadowBlur=14;g.shadowOffsetY=6;g.drawImage(e,x,y+40,336,448);g.restore();tx(g,M.KINDS[i][1],x+168,y+536,34);await wait(10);if(b!==X)return}
