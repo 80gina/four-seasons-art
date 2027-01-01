@@ -12,7 +12,8 @@ const fit=(g,im,x,y,w,h)=>{const z=Math.min(w/im.width,h/im.height);g.drawImage(
 function round(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r)}
 
 /* 가락: 평조 다섯 음을 느린 발현음으로 엮고, 이따금 새가 운다. 모두 그 자리에서 만들어 저작권 걱정이 없다. */
-function music(ac,dest,len){
+function music(ac,dest,len){if(!(window.Bgm&&Bgm.film(ac,dest,len)))synth(ac,dest,len)}
+function synth(ac,dest,len){
   const t0=ac.currentTime+.05,M=ac.createGain();M.gain.setValueAtTime(0,t0);M.gain.linearRampToValueAtTime(.8,t0+1.5);M.gain.setValueAtTime(.8,t0+len-2.6);M.gain.linearRampToValueAtTime(0,t0+len);M.connect(dest);
   const ir=ac.createBuffer(2,ac.sampleRate*2.4,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.6)}const rv=ac.createConvolver(),rg=ac.createGain();rv.buffer=ir;rg.gain.value=.32;rv.connect(rg);rg.connect(M);
   const pl=(f,t,v,d=2.4)=>{const n=Math.floor(ac.sampleRate/f),L=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,L,ac.sampleRate),x=b.getChannelData(0);let y=0;for(let i=0;i<n;i++){y=y*.45+(Math.random()*2-1)*.55;x[i]=y}for(let i=n;i<L;i++)x[i]=(x[i-n]+x[i-n+1<i?i-n+1:i-n])*.4985;const s=ac.createBufferSource(),g=ac.createGain(),lp=ac.createBiquadFilter();s.buffer=b;lp.type='lowpass';lp.frequency.value=2600;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(lp);lp.connect(g);g.connect(M);g.connect(rv);if(Math.random()>.6){s.playbackRate.setValueAtTime(1,t+.12);s.playbackRate.linearRampToValueAtTime(1.028,t+.24);s.playbackRate.linearRampToValueAtTime(1,t+.4)}s.start(t);s.stop(t+d)};
@@ -105,5 +106,5 @@ async function year(t,o,again){if(Film.on)return;const A=MyTree.api,F=A.four(t),
     await nap(180);rec.stop();await done;sm.getTracks().forEach(x=>x.stop())
   }catch(e){console.error(e);say('이 기기에서는 영상을 만들지 못했어요',3600);buf.length=0}
   unvis();if(L)L.back();Film.on=false;Stage.busy(0);Stage.film(0);const r=$('#stage').getBoundingClientRect();Stage.size(r.width,r.height);Object.assign(Stage.view,view0);render();Stage.zoom(1);Stage.draw();ov.remove();if(ac)ac.close().catch(()=>{});if(!stop&&buf.length)showFilm(new Blob(buf,{type:type.split(';')[0]}),type,'사계절 영상',again);else again()}
-window.Film={music,seal,paper,write,year,peek,make,time,sheet,dims,on:false};const Film=window.Film;
+window.Film={music,synth,seal,paper,write,year,peek,make,time,sheet,dims,on:false};const Film=window.Film;
 })();

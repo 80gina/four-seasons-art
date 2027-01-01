@@ -24,7 +24,7 @@ nav b{flex:0 0 52px;font-weight:400;color:#f3d9de}
 nav button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #b77d8b;background:none;color:#fff}
 nav button[aria-pressed=true]{background:#f6d9de;color:#4d1525;border-color:#f6d9de;font-weight:700}
 #top{display:grid;gap:8px;margin-bottom:18px}
-#top p{max-width:46em}#top small{font-size:15px;color:var(--soft)}
+#mus{justify-self:start;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #b77d8b;background:none;color:inherit;font-size:15px}#top p{max-width:46em}#top small{font-size:15px;color:var(--soft)}
 video{display:block;width:100%;aspect-ratio:16/9;background:#f5eee4;border-radius:14px}
 video.tall{width:min(100%,calc(86vh*9/16),500px);aspect-ratio:9/16;margin-inline:auto;border-radius:14px}
 #msg{min-height:26px;font-size:15px;color:var(--soft);margin-top:6px}
@@ -50,11 +50,15 @@ footer{font-size:15px;color:var(--soft)}
 <h3 id="how">따라 하는 순서</h3><ol id="steps"></ol></section>
 <section class="band lesson" id="les"></section>
 </main>
-<footer class="band">2026년 12월 30일 화면으로 찍었어요. 앱이 새로워지면 단추 자리가 조금 다를 수 있어요.</footer>
+<footer class="band">2026년 12월 30일부터 2027년 1월 1일 사이의 화면으로 찍었어요. 앱이 새로워지면 단추 자리가 조금 다를 수 있어요.</footer>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),v=$('v'),IN=d=>d.intro??2.4;
 let D=[],cur=null,full={},want=0;
+/* 영상과 나란히 흐르는 배경음악. 활동마다 곡이 다르다 */
+const FIT={trip:'spring',free:'summer',bud:'winter',sea:'sea',grow:'draw',door:'draw',seed:'draw',muk:'ink',way:'ink',han:'ink',mdw:'garden',mtf:'garden',owl:'play',toon:'play',run:'play',word:'play',mine:'tree',tree:'tree',atlas:'tree',fld:'tree',month:'tree',lens:'tree',bird:'tree',kit:'print',ppr:'print',les:'print',sht:'print',gft:'print',kep:'print',rdl:'quiz',bg:'quiz',meet:'quiz',cls:'quiz',snd:'',pond3d:'',leaf3d:''},mu=new Audio();mu.loop=true;let on=true;try{on=localStorage.getItem('sagyeHelpMusic')!=='0'}catch(e){}
+const tune=()=>{const k=cur&&(FIT[cur.k]??'story');if(!on||!k||v.paused||v.ended||v.muted){mu.pause();return}const u='../music/'+k+'.mp3';if(mu.getAttribute('src')!==u)mu.src=u;mu.volume=Math.min(1,v.volume*(cur.snd?.22:.5));mu.play().catch(()=>{})};
+for(const n of['play','pause','ended','volumechange'])v.addEventListener(n,tune);
 const say=t=>$('msg').textContent=t;
 /* 원하는 장면으로 바로 못 가는 곳에서는 영상을 통째로 받아 둔다 */
 async function whole(k){
@@ -80,7 +84,7 @@ function show(k){
   const d=D.find(x=>x.k===k)||D[0];if(cur===d)return;cur=d;want++;say('');
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===d.k));
   const m=Math.floor(d.len/60),s=d.len%60;
-  $('top').innerHTML=`<h2>${E(d.n)}</h2><p>${E(d.what)}</p><small>영상 ${m?m+'분 ':''}${s}초, ${d.snd?'소리가 나요':'소리가 없는 영상이에요'}</small>`;
+  $('top').innerHTML=`<h2>${E(d.n)}</h2><p>${E(d.what)}</p><small>영상 ${m?m+'분 ':''}${s}초, ${(FIT[d.k]??'story')?'배경음악이 나와요':d.snd?'소리가 나요':'소리가 없는 영상이에요'}</small>${(FIT[d.k]??'story')?`<button id="mus" aria-pressed="${on}">${on?'음악 끄기':'음악 켜기'}</button>`:''}`;
   v.pause();v.poster='img/'+d.k+'.jpg';v.src='v/'+d.k+'.mp4';v.setAttribute('aria-label',d.n+(d.tall?' 감상 영상':' 시연 영상'));v.classList.toggle('tall',!!d.tall);$('how').textContent=d.tall?'영상 속 장면':'따라 하는 순서';
   $('steps').innerHTML=d.steps.map((x,i)=>`<li><button data-i="${i}"><i style="background:url(img/${d.k}-steps.jpg) ${100*i/(d.steps.length-1)}% 0/${100*d.steps.length}% 100%"></i><span><b>${i+1}. ${E(x[1])}</b>${E(x[2])}</span></button></li>`).join('');
   $('les').innerHTML=`<div class="two"><div><h3>40분 수업으로 하기</h3><ol class="flow">${d.flow.map(f=>`<li><i>${E(f[0])}</i><div><b>${E(f[1])}</b><br>${E(f[2])}</div></li>`).join('')}</ol></div>
@@ -88,6 +92,7 @@ function show(k){
 <div><h3>준비와 도움말</h3><dl>${d.info.filter(Boolean).map(x=>{const[a,b]=x.split(': ');return`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`}).join('')}<div><dt>배우는 것</dt><dd>${E(d.learn)}</dd></div>${d.tips.map(t=>`<div><dt>${E(t[0])}</dt><dd>${E(t[1])}</dd></div>`).join('')}</dl></div>
 <div class="ask"><h3>이렇게 물어보세요</h3><ul>${d.ask.map(q=>`<li>${E(q)}</li>`).join('')}</ul></div></div>`;
 }
+$('top').addEventListener('click',e=>{if(e.target.id!=='mus')return;on=!on;try{localStorage.setItem('sagyeHelpMusic',on?'1':'0')}catch(_){}e.target.textContent=on?'음악 끄기':'음악 켜기';e.target.setAttribute('aria-pressed',on);tune()});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(location.hash==='#'+b.dataset.k)show(b.dataset.k);else location.hash=b.dataset.k;if(innerWidth<761)setTimeout(()=>$('view').scrollIntoView(),60)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
