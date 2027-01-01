@@ -56,7 +56,7 @@ footer{font-size:15px;color:var(--soft)}
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),v=$('v'),IN=d=>d.intro??2.4;
 let D=[],cur=null,full={},want=0;
 /* 영상과 나란히 흐르는 배경음악. 활동마다 곡이 다르다 */
-const FIT={trip:'spring',free:'summer',bud:'winter',sea:'sea',grow:'draw',door:'draw',seed:'draw',muk:'ink',way:'ink',han:'ink',mdw:'garden',mtf:'garden',owl:'play',toon:'play',run:'play',word:'play',mine:'tree',tree:'tree',atlas:'tree',fld:'tree',month:'tree',lens:'tree',bird:'tree',kit:'print',ppr:'print',les:'print',sht:'print',gft:'print',kep:'print',rdl:'quiz',bg:'quiz',meet:'quiz',cls:'quiz',snd:'',pond3d:'',leaf3d:''},mu=new Audio();mu.loop=true;let on=true;try{on=localStorage.getItem('sagyeHelpMusic')!=='0'}catch(e){}
+const FIT={trip:'spring',free:'summer',bud:'winter',sea:'sea',grow:'draw',door:'draw',seed:'draw',muk:'ink',way:'ink',han:'ink',mdw:'garden',mtf:'garden',owl:'play',toon:'play',run:'play',word:'play',mine:'tree',tree:'tree',atlas:'tree',fld:'tree',month:'tree',lens:'tree',bird:'tree',kit:'print',ppr:'print',les:'print',sht:'print',fold:'print',gft:'print',kep:'print',rdl:'quiz',bg:'quiz',meet:'quiz',cls:'quiz',snd:'',pond3d:'',leaf3d:''},mu=new Audio();mu.loop=true;let on=true;try{on=localStorage.getItem('sagyeHelpMusic')!=='0'}catch(e){}
 const tune=()=>{const k=cur&&(FIT[cur.k]??'story');if(!on||!k||v.paused||v.ended||v.muted){mu.pause();return}const u='../music/'+k+'.mp3';if(mu.getAttribute('src')!==u)mu.src=u;mu.volume=Math.min(1,v.volume*(cur.snd?.22:.5));mu.play().catch(()=>{})};
 for(const n of['play','pause','ended','volumechange'])v.addEventListener(n,tune);
 const say=t=>$('msg').textContent=t;
