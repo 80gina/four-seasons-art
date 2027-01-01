@@ -34,7 +34,7 @@ const fit2=(c,w,h)=>{const o=mk(w,h),g=o.getContext('2d',{willReadFrequently:tru
 /* 이름으로 결 고르기 */
 const make=(c,how,n)=>how==='crayon'?draw(c,0,n):how==='pencil'?draw(c,1,n):how==='feather'?feather(c,n):how==='water'?water(c,0,n):how==='ink'?water(c,1,n):c;
 /* 도감 새는 굵은 테두리를 걷어 내고 깃털만 남긴다 */
-async function bird(b,n=620){const i=await Works.img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Birds.art(b,{base:false}).replace(/stroke="#3a2f27"/g,'stroke="#3a2f27" stroke-opacity=".12"')));if(!i)return null;const z=n/Math.max(i.width,i.height),c=mk(i.width*z,i.height*z);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return feather(Works.trim(c,n,2)||c,n)}
+async function bird(b,n=620,o=null){const i=await Works.img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Birds.art(b,o||{base:false}).replace(/stroke="#3a2f27"/g,'stroke="#3a2f27" stroke-opacity=".12"')));if(!i)return null;const z=n/Math.max(i.width,i.height),c=mk(i.width*z,i.height*z);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return feather(o?c:Works.trim(c,n,2)||c,n)}
 /* 도감 잎은 단순하니 그물맥을 더해 찍었을 때 잎맥이 살아나게 한다 */
 function leaf(src,n=460){const c=fit(src,n),w=c.width,h=c.height,g=c.getContext('2d');const s=mk(w,h);s.getContext('2d').drawImage(c,0,0);g.globalCompositeOperation='source-atop';g.lineCap='round';g.strokeStyle='#dcebbd';for(let i=0;i<1500;i++){const x=hs(i,1)*w,y=hs(i,2)*h,a=hs(i,3)*6.3,l=5+hs(i,4)*10;g.globalAlpha=.3;g.lineWidth=.9;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}g.globalAlpha=1;g.globalCompositeOperation='source-over';return c}
 /* 자료 상자의 이름표(b:참새, t:cherry …)로 그림을 찾아 온다 */

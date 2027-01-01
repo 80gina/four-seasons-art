@@ -58,7 +58,7 @@ btn.onclick=()=>show();
 function look(w){const s=!!Q('#shw');if(s!==!!shw){shw=s?1:0;hush(s)}const k=w&&w[0];if(k&&k!==ctx){ctx=k;if(P.on){clearTimeout(tm);tm=setTimeout(()=>play(pickOf(ctx)),700)}}if(!w||Q('#hvp')){btn.hidden=true;return}btn.hidden=false}
 function put(x,y){btn.style.left=x+'px';btn.style.top=y+'px'}
 /* 첫 손길에 소리를 켠다. 브라우저는 그 전에는 소리를 막는다 */
-const first=()=>{if(!P.on)return;if(!wake())return;if(ac.state==='running'||ac.state==='suspended'){for(const n of['pointerup','keydown','click'])removeEventListener(n,first,true);if(!P.hi){P.hi=1;keep();setTimeout(()=>say('배경음악이 나와요. 음표 단추를 누르면 끄거나 바꿀 수 있어요',3800),900)}play(pickOf(ctx||'trip'));birds()}};for(const n of['pointerup','keydown','click'])addEventListener(n,first,true);
+const first=()=>{if(!P.on)return;if(!wake())return;if(ac.state==='running'||ac.state==='suspended'){for(const n of['pointerup','keydown','click'])removeEventListener(n,first,true);if(!P.hi){P.hi=1;keep();setTimeout(()=>say('배경음악이 나와요. 오른쪽 위 메뉴의 「음악」에서 끄거나 바꿔요',3800),900)}play(pickOf(ctx||'trip'));birds()}};for(const n of['pointerup','keydown','click'])addEventListener(n,first,true);
 /* ---------- 그림을 보고 SUNO에 적을 말 만들기 ---------- */
 const MD=[['calm','잔잔하게','calm, peaceful'],['happy','신나게','cheerful, bouncy, playful'],['magic','신비롭게','magical, dreamy, sparkling'],['warm','포근하게','warm, cozy, tender'],['sad','아련하게','wistful, nostalgic'],['sleep','자장가처럼','soft lullaby, very slow']],IN=[['piano','피아노','felt piano'],['guitar','기타','acoustic guitar'],['box','오르골','music box'],['kor','가야금과 대금','Korean gayageum and daegeum flute'],['mar','마림바','marimba'],['harp','하프','harp'],['str','현악기','soft strings']];
 let S=null;
