@@ -53,6 +53,6 @@ const M={
  photo(m,texOf){const b=new T.Group(),t=texOf(m.src),q=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,alphaTest:.45,side:T.DoubleSide,alphaToCoverage:true})),s=m.bird?.8:.55,fit=()=>{const i=t.image;if(i){const a=i.width/i.height;q.scale.set(a>1?s:s*a,a>1?s/a:s,1)}};fit();b.add(q);return{b,type:m.bird?'pbird':'pfly',fit}}
 };
 const KIND={tiger:'fly',white:'fly',yellow:'fly',blue:'fly',bee:'bee',dragon:'dragon',lady:'lady',cicada:'cicada',stag:'stag',tit:'bird',sparrow:'bird',magpie:'bird',wood:'bird',king:'bird',wag:'bird',kestrel:'bird',heron:'wader',egret:'wader',duck:'duck',frog:'frog',gull:'bird',plover:'bird',crab:'crab',skimmer:'dragon'};
-function make(k,info,texOf){const m=!KIND[k]&&info(k),r=m?(m.sea?M.sea(m,texOf):m.strip?M.toon(m,texOf):Puff.body(m,texOf)):M[KIND[k]](k),o=new T.Group();o.add(r.b);if(r.type==='crawl'&&!r.soft){const f=fuse(r.b);f.scale.setScalar(1);o.remove(r.b);const h=new T.Group();h.add(f);h.scale.copy(r.b.scale);r.b=h;o.add(h)}o.userData={k,...r};return o}
+function make(k,info,texOf){const m=!KIND[k]&&info(k),r=m?(m.sea?M.sea(m,texOf):m.strip?M.toon(m,texOf):Puff.body(m,texOf)):M[KIND[k]](k),o=new T.Group();o.add(r.b);if(r.type==='crawl'&&!r.soft){const f=fuse(r.b);f.scale.setScalar(1);o.remove(r.b);const h=new T.Group();h.add(f);h.scale.copy(r.b.scale);r.b=h;o.add(h)}/* 그림이 늦게 열리면 몸과 날개가 나중에 붙으므로 같은 것을 가리킨다 */o.userData=r.soft?Object.assign(r,{k}):{k,...r};return o}
 window.Critters={make,KIND};
 })();
