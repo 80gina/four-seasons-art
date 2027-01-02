@@ -26,4 +26,4 @@ let memo={};
 /* 흰 종이에 QR과 글을 올린다. (x,y)는 붙일 모서리, ax·ay는 그 모서리가 왼쪽·위(0)인지 오른쪽·아래(1)인지 */
 function stamp(g,x,y,size,url,ax=1,ay=1,cap='음악 듣기'){if(!url)return;const key=cap+url;let c=memo[key];if(!c){const M=make(url);if(!M)return;const n=M.length+8,m=8,t=Math.round(n*m*.17);c=document.createElement('canvas');c.width=n*m;c.height=n*m+t;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,c.width,c.height);q.fillStyle='#1d1a17';M.forEach((r,j)=>r.forEach((d,i)=>{if(d)q.fillRect((i+4)*m,(j+4)*m,m,m)}));q.fillStyle='#4b423a';q.textAlign='center';q.font=`700 ${t*.74}px "Gowun Batang","Batang",serif`;q.fillText(cap,c.width/2,c.height-t*.42);c.n=n;memo={[key]:c}}
   const w=Math.max(size,c.n*3.4),h=w*c.height/c.width,X=x-w*ax,Y=y-h*ay;g.save();g.globalAlpha=1;g.shadowColor='rgba(60,45,25,.3)';g.shadowBlur=w*.06;g.shadowOffsetY=w*.02;g.fillStyle='#fff';g.fillRect(X,Y,w,h);g.restore();g.drawImage(c,X,Y,w,h)}
-return{make,link,stamp}})();
+return{make,link,stamp,tab:{EC,NB,raw}}})();
