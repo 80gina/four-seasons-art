@@ -79,12 +79,13 @@ function strip(){setTimeout(refresh,60);if(!fast)return'';const n=fast.filter(do
 
 /* ---------- 선생님 화면 ---------- */
 /* 첫 화면의 세 갈래: 수업 들어가기(반 코드와 학생 코드), 둘러보기, 선생님. 수업 들어가기는 구글에 이어진 주소에서만 나온다 */
-let teach=false,inn=null;try{teach=localStorage.getItem('sagyeTeach')==='1'}catch(_){}
-/* 하던 탐험이 있으면 둘러보기부터 보여 준다 */const canIn=()=>!!(window.Klass&&window.Drive&&Drive.on),joining=()=>{if(inn===null)inn=!(st.trip&&!st.trip.end&&st.trip.got.length);return!teach&&inn&&canIn()};
-const who=()=>`<div class="trw" role="group" aria-label="누가 쓰나요">${[[2,'수업 들어가기'],[0,'둘러보기'],[1,'선생님']].filter(x=>x[0]<2||canIn()).map(([i,n])=>`<button data-who="${i}" aria-pressed="${(teach?1:joining()?2:0)===i}">${n}</button>`).join('')}</div>`;
+/* 학생이 여는 주소에는 선생님 화면이 나오지 않는다. 주소 뒤에 ?teacher 를 붙여 연 선생님 주소와 claude.ai에서만 나온다 */
+const inC=!!window.claude,adm=inC||new URLSearchParams(location.search).has('teacher');let teach=adm&&!inC,inn=null;if(inC)try{teach=localStorage.getItem('sagyeTeach')==='1'}catch(_){}
+/* 하던 탐험이 있으면 둘러보기부터 보여 준다 */const canIn=()=>!!(window.Klass&&window.Drive&&(Drive.on||Klass.away)),joining=()=>{if(inn===null)inn=!inC&&!(st.trip&&!st.trip.end&&st.trip.got.length);return!teach&&inn&&canIn()};
+const who=()=>`<div class="trw" role="group" aria-label="누가 쓰나요">${[[2,'수업 들어가기'],[0,'둘러보기'],[1,'선생님']].filter(x=>x[0]===1?adm:x[0]<2||canIn()).map(([i,n])=>`<button data-who="${i}" aria-pressed="${(teach?1:joining()?2:0)===i}">${n}</button>`).join('')}</div>`;
 const TE=[['les','수업 순서 짜기','주제와 시간을 골라요','M5 4h14v16H5zM8 9h8M8 13h8M8 17h5','#dfe7d3'],['qrs','활동 QR','학생이 찍으면 그 활동이 열려요','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18h2','#efdcd9'],['sheet','활동지 인쇄','관찰하고 색칠하는 종이','M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z','#f0e4c6'],['pc','우리 반 숲','그림을 모아 숲을 만들어요','M8 11a3 3 0 100-6 3 3 0 000 6M16 11a3 3 0 100-6 3 3 0 000 6M2 20c0-4 3-6 6-6s6 2 6 6M15 14c4 0 7 2 7 6','#d7e4ea'],['shw','숲 전시회','큰 화면에 작품을 걸어요','M4 5h16v12H4zM9 21h6M12 17v4M7 14l4-4 3 3 2-2 2 3','#e6dcea'],['keep','기록 보관함','파일로 간직하고 옮겨요','M4 7h16v13H4zM3 4h18v3H3zM10 11h4','#d8e8e2']];
 const desk=()=>`<button class="tnext" data-h="klt">우리 반 관리<small>반을 만들고 수업을 지정해요</small></button><div class="hgr">${TE.map(([k,n,d,p,c])=>`<button data-h="${k}"><i style="--c:${c}">${ic(p)}</i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
-function set(i){teach=i===1;inn=i===2;try{localStorage.setItem('sagyeTeach',teach?'1':'0')}catch(_){}shelf();q('#shelf').scrollTop=0}
+function set(i){teach=adm&&i===1;inn=i===2;try{localStorage.setItem('sagyeTeach',teach?'1':'0')}catch(_){}shelf();q('#shelf').scrollTop=0}
 
 /* ---------- 활동 QR ---------- */
 const GO=[['new','숲 탐험'],['bg','숲 빙고'],['snd','숲 소리 지도'],['voi','목소리 쪽지'],['rd','숲 수수께끼'],['bud','겨울눈 놀이'],['mine','나의 나무'],['pg','색연필로 피는 꽃'],['pd','연필 이야기'],['ps','꽃이 진 다음 이야기'],['pm','누가 누구를 만날까'],['wk','그림 살리기'],['hj','한지 화실'],['mk','먹 이야기'],['ow','무늬 친구 만들기'],['tn','캐릭터 살리기'],['md','들꽃 꽃밭'],['br','우리 새 도감'],['ms','명화 이야기'],['mo','이달의 생물'],['wo','우리 나무'],['pp','종이로 만나는 숲'],['fd','접어서 만나는 숲'],['box','도감에서 데려오기'],['sea','바닷속 꾸미기'],['trl','탐험 수첩']],okGo=k=>GO.some(g=>g[0]===k),base=()=>/^https:\/\//.test(window.APP_URL||'')?window.APP_URL:location.origin+location.pathname,link=k=>base()+'?go='+k;
@@ -103,4 +104,4 @@ const AU=/^data:audio\/(webm|mp4|ogg|aac|mpeg);base64,[A-Za-z0-9+/=]+$/;
 const pack=async()=>Promise.all((await voices()).map(v=>new Promise(r=>{const f=new FileReader();f.onload=()=>r({id:v.id,at:v.at,n:v.n,pic:v.pic,len:v.len,b:f.result});f.onerror=()=>r(null);f.readAsDataURL(v.b)}))).then(L=>L.filter(Boolean));
 async function join(A){const H=new Set((await voices()).map(v=>v.id)),o={n:0,k:0,full:false};for(const v of Array.isArray(A)?A:[]){if(!v||!/^v[a-z0-9]{6,30}$/.test(v.id)||!Number.isFinite(v.at)||typeof v.b!=='string'||v.b.length>4e6||!AU.test(v.b))continue;if(H.has(v.id)){o.k++;continue}const[h,d]=v.b.split(','),s=atob(d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
     if(!await run('readwrite',t=>t.put({id:v.id,at:v.at,n:String(v.n||'목소리').replace(/[<>"'`\\]/g,'').slice(0,20),pic:/^m[a-z0-9]{5,40}$/.test(v.pic)?v.pic:'',len:Math.max(0,Math.min(MAX,+v.len||0)),b:new Blob([u],{type:/data:([^;]+)/.exec(h)[1]})}))){o.full=true;break}o.n++}fast=null;return o}
-return{hub,voice,qrs,strip,who,joining,desk,set,get teach(){return teach},pack,join,_:{read,voices,GO,link,run}}})();
+return{hub,voice,qrs,strip,who,joining,adm,desk,set,get teach(){return teach},pack,join,_:{read,voices,GO,link,run}}})();
