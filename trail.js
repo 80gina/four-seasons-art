@@ -79,10 +79,10 @@ function strip(){setTimeout(refresh,60);if(!fast)return'';const n=fast.filter(do
 
 /* ---------- 선생님 화면 ---------- */
 /* 첫 화면의 세 갈래: 수업 들어가기(반 코드와 학생 코드), 둘러보기, 선생님. 수업 들어가기는 구글에 이어진 주소에서만 나온다 */
-/* 학생이 여는 주소에는 선생님 화면이 나오지 않는다. 주소 뒤에 ?teacher 를 붙여 연 선생님 주소와 claude.ai에서만 나온다 */
-const inC=!!window.claude,adm=inC||new URLSearchParams(location.search).has('teacher');let teach=adm&&!inC,inn=null;if(inC)try{teach=localStorage.getItem('sagyeTeach')==='1'}catch(_){}
-/* 하던 탐험이 있으면 둘러보기부터 보여 준다 */const canIn=()=>!!(window.Klass&&window.Drive&&(Drive.on||Klass.away)),joining=()=>{if(inn===null)inn=!inC&&!(st.trip&&!st.trip.end&&st.trip.got.length);return!teach&&inn&&canIn()};
-const who=()=>`<div class="trw" role="group" aria-label="누가 쓰나요">${[[2,'수업 들어가기'],[0,'둘러보기'],[1,'선생님']].filter(x=>x[0]===1?adm:x[0]<2||canIn()).map(([i,n])=>`<button data-who="${i}" aria-pressed="${(teach?1:joining()?2:0)===i}">${n}</button>`).join('')}</div>`;
+/* 학생이 여는 주소에는 선생님 화면이 나오지 않는다. 주소 뒤에 ?teacher 를 붙여 연 선생님 주소에서만 나온다. claude.ai 페이지는 둘러보기만 있다 */
+const inC=!!window.claude,adm=!inC&&new URLSearchParams(location.search).has('teacher');let teach=adm,inn=null;
+/* 하던 탐험이 있으면 둘러보기부터 보여 준다 */const canIn=()=>!!(window.Klass&&window.Drive&&Drive.on),joining=()=>{if(inn===null)inn=!(st.trip&&!st.trip.end&&st.trip.got.length);return!teach&&inn&&canIn()};
+const who=()=>!adm&&!canIn()?'':`<div class="trw" role="group" aria-label="누가 쓰나요">${[[2,'수업 들어가기'],[0,'둘러보기'],[1,'선생님']].filter(x=>x[0]===1?adm:x[0]<2||canIn()).map(([i,n])=>`<button data-who="${i}" aria-pressed="${(teach?1:joining()?2:0)===i}">${n}</button>`).join('')}</div>`;
 const TE=[['les','수업 순서 짜기','주제와 시간을 골라요','M5 4h14v16H5zM8 9h8M8 13h8M8 17h5','#dfe7d3'],['qrs','활동 QR','학생이 찍으면 그 활동이 열려요','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18h2','#efdcd9'],['sheet','활동지 인쇄','관찰하고 색칠하는 종이','M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z','#f0e4c6'],['pc','우리 반 숲','그림을 모아 숲을 만들어요','M8 11a3 3 0 100-6 3 3 0 000 6M16 11a3 3 0 100-6 3 3 0 000 6M2 20c0-4 3-6 6-6s6 2 6 6M15 14c4 0 7 2 7 6','#d7e4ea'],['shw','숲 전시회','큰 화면에 작품을 걸어요','M4 5h16v12H4zM9 21h6M12 17v4M7 14l4-4 3 3 2-2 2 3','#e6dcea'],['keep','기록 보관함','파일로 간직하고 옮겨요','M4 7h16v13H4zM3 4h18v3H3zM10 11h4','#d8e8e2']];
 const desk=()=>`<button class="tnext" data-h="klt">우리 반 관리<small>반을 만들고 수업을 지정해요</small></button><div class="hgr">${TE.map(([k,n,d,p,c])=>`<button data-h="${k}"><i style="--c:${c}">${ic(p)}</i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
 function set(i){teach=adm&&i===1;inn=i===2;try{localStorage.setItem('sagyeTeach',teach?'1':'0')}catch(_){}shelf();q('#shelf').scrollTop=0}
