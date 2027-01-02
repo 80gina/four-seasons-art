@@ -101,11 +101,11 @@ async function bring(o,quiet){if(!quiet&&(Box.PIC.includes(o.kind)||o.kind==='pf
   if(o.kind==='toon'){say('숲으로 가는 길이에요',1500);await new Promise(r=>setTimeout(r,60));let q=null;try{q=await Toon.strip(o)}catch(e){console.error(e)}const z=Math.min(1,460/Math.max(i.width,i.height)),c=mk(i.width*z,i.height*z);c.getContext('2d').drawImage(i,0,0,c.width,c.height);m={...base,kind:'animal',char:true,toon:1,bird:false,note:'내가 그려서 살아난 친구예요.',src:c.toDataURL('image/png'),ar:c.width/c.height,...(q||{})}}
   else if(o.kind==='bird'){const b=Birds.by(o.n);m={...base,kind:'animal',bird:true,note:b?b.t:'새 도감에서 데려온 새예요.',src:o.src,ar:i.width/i.height}}
   else{const z=Math.min(1,900/Math.max(i.width,i.height)),c=mk(i.width*z,i.height*z);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const q=readTree(c),sn=o.ex?+o.ex.season||0:2;m={...base,kind:'tree',note:'입체로 세운 나무예요.',src:c.toDataURL('image/png'),ar:c.width/c.height,nodes:q.nodes,tk:q.tk,snow:q.snow,b:[0,0,1,1],bare:sn===3&&!(o.ex&&(o.ex.leaf||(Wood3.SP[o.ex.sp]||{}).ever))?1:0,look:['spring','summer','fall','snow'][sn]||'summer',d3:1}}
-  mine[m.id]=m;const ok=await dbDo('readwrite',s=>s.put(m));if(quiet)return m;close();
-  if(inSea()||st.scene==='bouquet')goto('today','field');sel=-1;let near=false;
+  mine[m.id]=m;const ok=await dbDo('readwrite',s=>s.put(m));if(quiet)return m;close();const vase=Box.vase();
+  if(inSea()||st.scene==='bouquet'&&!vase)goto('today','field');sel=-1;let near=false;
   if(m.kind==='tree'){if(old&&(st.bark===m.id||(st.wood||[]).some(w=>String(w.id).includes(m.id))))render();else if(!Trip.trip&&!(mine[st.bark]&&mine[st.bark].kind==='tree')){if(st.scene!=='today')goto('today',st.place);change(()=>{st.bark=m.id;st.season=LKS[m.look];/* 앞 나무에 달렸던 꽃과 잎은 걷는다 */st.tree={}})}else near=!addTree(m)}
   else change(()=>{const now={...(st.crit||Stage.critNow()||{})};now[m.id]=now[m.id]||1;st.crit=now});
-  if(!Trip.trip)Trip.free();shelf();render();say(!ok?'이 기기에는 저장할 수 없어서 창을 닫으면 사라져요':m.kind==='tree'?near?'나무를 숲에 한 그루 더 심었어요':'나무가 숲에 섰어요':`${m.n}, 숲에 왔어요. 누르면 옮기고 크기를 바꿀 수 있어요`,3600);return m}
+  if(!Trip.trip)Trip.free();shelf();render();say(!ok?'이 기기에는 저장할 수 없어서 창을 닫으면 사라져요':m.kind==='tree'?near?'나무를 숲에 한 그루 더 심었어요':'나무가 숲에 섰어요':`${m.n}, ${vase?'꽃다발에':'숲에'} 왔어요. 누르면 옮기고 크기를 바꿀 수 있어요`,3600);return m}
 /* 곤충과 새 창에서 부르는 작업실 친구들 */
 async function pals(){const L=(await all()).filter(o=>o.kind==='toon');open(`<h2>내가 그린 친구들</h2><p>${L.length?'누르면 내 숲 그림으로 걸어와요.':'아직 만든 친구가 없어요. 캐릭터를 그리면 여기에서 숲으로 데려올 수 있어요.'}</p>${L.length?`<div class="wkb">${L.map((o,i)=>`<button data-i="${i}"><img src="${o.src}" alt=""><span>${esc(o.n)}</span></button>`).join('')}</div>`:''}<button class="tnext" data-new>캐릭터 그리러 가기</button>`);$('#sheet').onclick=e=>{const b=e.target.closest('[data-i]');if(b)return bring(L[+b.dataset.i]);if(e.target.closest('[data-new]')){close();Toon.open()}}}
 /* 만들던 자리로 바로 */

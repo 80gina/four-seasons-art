@@ -12,7 +12,7 @@ const shown=s=>{const e=Q(s);return e&&!e.hidden?e:null};
 /* [활동, 아이콘을 놓을 화면, 창인지] */
 function where(){
   if(document.querySelector('#film,#ivw,#shw,#hvp,#aid')||shown('#edit'))return null;
-  if(shown('#veil')){const s=Q('#sheet'),h=(s.querySelector('h2')||{}).textContent||'';if(s.querySelector('.hvb')||/지울까요/.test(h)){last=null;return null}const f=s.querySelector('.msl,.msp')?[0,'ms']:SHEET.find(x=>x[0].test(h.trim()));/* 「활동지 묶음」처럼 도감에서 연 인쇄 창은 그 도감의 영상을 그대로 권한다 */if(f&&!(f[1]==='sht'&&/^(ppr|fld|pf)$/.test(last)))last=f[1];else if(s.querySelector('.lsc'))last='les';return last?[last,s,1]:null}
+  if(shown('#veil')){const s=Q('#sheet'),h=(s.querySelector('h2')||{}).textContent||'';if(s.querySelector('.hvb')||/지울까요/.test(h)){last=null;return null}const f=s.querySelector('.msl,.mspc')?[0,'ms']:SHEET.find(x=>x[0].test(h.trim()));/* 「활동지 묶음」처럼 도감에서 연 인쇄 창은 그 도감의 영상을 그대로 권한다 */if(f&&!(f[1]==='sht'&&/^(ppr|fld|pf)$/.test(last)))last=f[1];else if(s.querySelector('.lsc'))last='les';return last?[last,s,1]:null}
   last=null;let e;
   if(e=Q('#rdl'))return['rdl',e];if(e=Q('#cls'))return[e.classList.contains('mt')?'meet':'cls',e];if(e=Q('#play'))return[Play.type,e];
   if(e=Q('#mkr')){const r=ROOM.find(x=>e.classList.contains(x[0])),k=r?r[1]:NAME[(e.querySelector('.mkt b')||{}).textContent];return k?[k,e]:null}
