@@ -81,7 +81,7 @@ function strip(){setTimeout(refresh,60);if(!fast)return'';const n=fast.filter(do
 let teach=false;try{teach=localStorage.getItem('sagyeTeach')==='1'}catch(_){}
 const who=()=>`<div class="trw" role="group" aria-label="누가 쓰나요">${['어린이','선생님'].map((n,i)=>`<button data-who="${i}" aria-pressed="${+teach===i}">${n}</button>`).join('')}</div>`;
 const TE=[['les','수업 순서 짜기','주제와 시간을 골라요','M5 4h14v16H5zM8 9h8M8 13h8M8 17h5','#dfe7d3'],['qrs','활동 QR','학생이 찍으면 그 활동이 열려요','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18h2','#efdcd9'],['sheet','활동지 인쇄','관찰하고 색칠하는 종이','M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z','#f0e4c6'],['pc','우리 반 숲','그림을 모아 숲을 만들어요','M8 11a3 3 0 100-6 3 3 0 000 6M16 11a3 3 0 100-6 3 3 0 000 6M2 20c0-4 3-6 6-6s6 2 6 6M15 14c4 0 7 2 7 6','#d7e4ea'],['shw','숲 전시회','큰 화면에 작품을 걸어요','M4 5h16v12H4zM9 21h6M12 17v4M7 14l4-4 3 3 2-2 2 3','#e6dcea'],['keep','기록 보관함','파일로 간직하고 옮겨요','M4 7h16v13H4zM3 4h18v3H3zM10 11h4','#d8e8e2']];
-const desk=()=>`<div class="hgr">${TE.map(([k,n,d,p,c])=>`<button data-h="${k}"><i style="--c:${c}">${ic(p)}</i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+const desk=()=>`<button class="tnext" data-h="klt">우리 반 관리<small>반을 만들고 수업을 지정해요</small></button><div class="hgr">${TE.map(([k,n,d,p,c])=>`<button data-h="${k}"><i style="--c:${c}">${ic(p)}</i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
 function set(i){teach=!!i;try{localStorage.setItem('sagyeTeach',teach?'1':'0')}catch(_){}shelf();q('#shelf').scrollTop=0}
 
 /* ---------- 활동 QR ---------- */
@@ -92,7 +92,7 @@ function qrs(){open(`<h2>활동 QR</h2><p class="sub">학생이 휴대폰으로 
   paint();document.fonts.load(`700 60px ${B}`,GO.map(x=>x[1]).join('')).then(()=>c.isConnected&&paint()).catch(()=>{});
   q('#sheet').onclick=e=>{const b=e.target.closest('[data-qk]');if(b){qk=b.dataset.qk;q('#sheet').querySelectorAll('[data-qk]').forEach(x=>x.setAttribute('aria-pressed',x===b));return paint()}if(e.target.closest('[data-qs]'))give(c,`사계절화첩-QR-${GO.find(x=>x[0]===qk)[1]}.jpg`,'활동 QR')}}
 /* 찍고 들어온 사람에게는 첫 화면 대신 그 활동을 연다. 진행 중인 탐험은 지우지 않고 이어 준다 */
-if(window.appReady)appReady.then(()=>{const u=new URLSearchParams(location.search),k=u.get('go');if(!k)return;u.delete('go');try{history.replaceState(null,'',location.pathname+(u.size?'?'+u:'')+location.hash)}catch(_){}if(okGo(k))setTimeout(()=>Trip.act(k==='new'&&st.trip&&!st.trip.end&&st.trip.got.length?'cont':k),300)});
+if(window.appReady)appReady.then(()=>{const u=new URLSearchParams(location.search),k=u.get('go');if(!k)return;u.delete('go');try{history.replaceState(null,'',location.pathname+(u.size?'?'+u:'')+location.hash)}catch(_){}if(okGo(k)||k==='kl')setTimeout(()=>Trip.act(k==='new'&&st.trip&&!st.trip.end&&st.trip.got.length?'cont':k),300)});
 
 /* 이 파일을 다 받으면 첫 화면에 수첩과 선생님 단추를 보인다 */if(window.appReady)appReady.then(()=>{if(Trip.mode==='home')shelf()});
 

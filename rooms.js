@@ -6,11 +6,11 @@ const G=[['물감과 먹',[['wash','수채화','M4 20c4 0 6-1 6-4a3 3 0 00-6 0zM
  ['꽃밭과 스타일',[['mdw','들꽃 꽃밭','M12 21v-9M12 12c-3 0-4-2-3-4 0-3 6-3 6 0 1 2 0 4-3 4zM6 21v-5M6 16c-2 0-3-2-1-3s4 2 1 3zM18 21v-5M18 16c2 0 3-2 1-3s-4 2-1 3z'],['mtf','숲 스타일 공방','M12 3c5 3 7 7 7 10a7 7 0 01-14 0c0-3 2-7 7-10zM12 8v13M12 14l4-3M12 17l-4-3']]]];
 const MD={wash:'',muk:'ink',way:'way'},of=k=>G.find(g=>g[1].some(t=>t[0]===k));
 let busy=0,memo={};
-function bar(k){const g=of(k);return`<div class="wdn rmn" style="grid-template-columns:repeat(${g[1].length},1fr)" role="group" aria-label="${g[0]}">${g[1].map(([i,n,p])=>`<button data-rm="${i}" aria-pressed="${i===k}">${ic(p)}<span>${n}</span></button>`).join('')}</div>`}
+function bar(k){const g=of(k);return`<div class="wdn rmn" style="grid-template-columns:repeat(${g[1].filter(t=>!window.Klass||Klass.canRoom(t[0])).length||1},1fr)" role="group" aria-label="${g[0]}">${g[1].filter(t=>!window.Klass||Klass.canRoom(t[0])).map(([i,n,p])=>`<button data-rm="${i}" aria-pressed="${i===k}">${ic(p)}<span>${n}</span></button>`).join('')}</div>`}
 const room=k=>{const t=Works.el&&Works.el.querySelector('.mkt');if(t){t.classList.add('rmt');t.insertAdjacentHTML('beforeend',bar(k))}};
 /* 꽃밭과 공방은 작품 상자에 저절로 담기므로 그 작품을 다시 연다 */
 const last=async k=>memo[k]&&(await Works.all()).find(o=>o.id===memo[k])||null;
-async function go(k,now){if(busy||k===now||Film.on)return;busy=1;try{
+async function go(k,now){if(busy||k===now||Film.on||window.Klass&&!Klass.canRoom(k))return;busy=1;try{
   if(k in MD)return await Wash.turn(MD[k]);
   if(/^(grow|door|seed)$/.test(k))return await Play.turn(k);
   if(k==='mdw'){const o=await last(k);const id=await Atelier.quit();if(id)memo.mtf=id;return await Meadow.open(o||undefined)}

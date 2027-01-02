@@ -24,14 +24,14 @@ let Q=[],now=null,sent=0,timer=0,pumping=false;const seen=new Set();
 const loaded=ready.then(()=>run('readonly',s=>s.getAll())).then(L=>{if(Array.isArray(L)){const h=new Set(Q.map(x=>x.id));Q=[...L.filter(x=>!h.has(x.id)).sort((a,b)=>a.at-b.at),...Q]}chip();pump()});
 const newId=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 async function add(blob,name,act){if(!code)return'code';if(!EXT.test(name))return'type';if(blob.size>MAX)return'big';const k=[code,act,name,blob.size].join('|');if(seen.has(k))return'';seen.add(k);
-  const x={id:newId(),code,act,name,type:(blob.type||'').split(';')[0],size:blob.size,blob,at:Date.now(),why:''};Q.push(x);if(await run('readwrite',s=>{s.put(x)})!==true)x.why='room';chip();list();pump();return''}
+  const x={id:newId(),code,les:window.Klass?Klass.les:'',act,name,type:(blob.type||'').split(';')[0],size:blob.size,blob,at:Date.now(),why:''};Q.push(x);if(await run('readwrite',s=>{s.put(x)})!==true)x.why='room';chip();list();pump();return''}
 const keep=x=>run('readwrite',s=>{s.put(x)}),drop=x=>{Q=Q.filter(y=>y!==x);return run('readwrite',s=>{s.delete(x.id)})};
 /* 저장 단추를 누르면 부른다. 코드를 넣지 않았으면 아무 일도 하지 않는다 */
 function save(blob,name,label){if(!on||!code||!blob)return;add(blob,name,actOf(name,label)).then(w=>w&&say(WHY[w],3600)).catch(e=>console.error(e))}
 
 /* ---------- 보내기 ---------- */
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
-async function send(x){const base={code:x.code,id:x.id,act:x.act,name:x.name,type:x.type,size:x.size},whole=async()=>call({do:'one',...base,data:await b64(x.blob)});
+async function send(x){const base={code:x.code,les:x.les||'',id:x.id,act:x.act,name:x.name,type:x.type,size:x.size},whole=async()=>call({do:'one',...base,data:await b64(x.blob)});
   if(x.size<=PART)return whole();
   let r=await call({do:'start',...base});if(r.why==='api'&&x.size<=ONE)return whole();
   for(let bad=0;r.ok&&!r.done;){const at=+r.at||0;x.p=at/x.size;chip();list();const n=await call({do:'part',code:x.code,id:x.id,at,data:await b64(x.blob.slice(at,at+PART))});if(n.ok&&(n.done||+n.at>at)){bad=0;r=n;continue}if(!n.ok&&(STOP.has(n.why)||n.why==='lost'||n.why==='net'))return n;if(++bad>3)return{ok:false,why:'busy'};await new Promise(k=>setTimeout(k,1500*bad))}
@@ -65,14 +65,15 @@ function hub(){
     if(k==='pick'){pickAct=q('#dra').value;return inp.click()}if(k==='out')return ask();if(!x||x===now)return;
     if(k==='again'){if(['code','off'].includes(x.why))x.code=code;x.why='';await keep(x);list();return pump()}
     if(k==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='정말 뺄까요?';return}await drop(x);seen.clear();chip();list()}}}
-function ask(){open(`<h2>내 코드 넣기</h2><p>선생님이 준 코드를 넣으면 내 작품이 내 폴더에 모여요.</p><label class="field"><span>코드</span><input id="drc" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) 나비1234" value=""></label><div class="wrap"><button class="btn main" data-dr="ok">확인</button>${code?'<button class="btn" data-dr="none">코드 빼기</button>':''}</div>`);
+function ask(){open(`<h2>내 코드 넣기</h2><p>선생님이 준 코드를 넣으면 내 수업에 들어가고, 내 작품이 내 폴더에 모여요.</p><label class="field"><span>코드</span><input id="drc" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) 나비1234" value=""></label><div class="wrap"><button class="btn main" data-dr="ok">확인</button>${code&&!(window.Klass&&Klass.on)?'<button class="btn" data-dr="none">코드 빼기</button>':''}</div>`);
   const i=q('#drc');i.focus();i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)q('[data-dr=ok]').click()};
   q('#sheet').onclick=async e=>{const b=e.target.closest('[data-dr]');if(!b)return;if(b.dataset.dr==='none'){setCode('');close();shelf();return say('코드를 뺐어요. 이제 이 기기에만 저장돼요',3200)}
     const c=i.value.replace(/\s/g,'');if(!c)return say('코드를 적어 주세요');b.disabled=true;b.textContent='확인하고 있어요';const r=await call({do:'check',code:c});if(!b.isConnected)return;b.disabled=false;b.textContent='확인';
-    if(!r.ok)return say(r.why==='net'?'인터넷에 이어진 뒤 코드를 넣어 주세요':r.why==='busy'?'드라이브에 닿지 못했어요. 잠시 뒤 다시 해 주세요':WHY[r.why]||'다시 해 주세요',3800);setCode(c);seen.clear();shelf();hub();say('이제 작품이 내 폴더에 모여요',2800)}}
+    if(!r.ok)return say(r.why==='net'?'인터넷에 이어진 뒤 코드를 넣어 주세요':r.why==='busy'?'드라이브에 닿지 못했어요. 잠시 뒤 다시 해 주세요':WHY[r.why]||'다시 해 주세요',3800);setCode(c);seen.clear();if(window.Klass&&Klass.take(c,r)){close();leaveHome();return say('내 수업이 여기에 있어요',2800)}shelf();hub();say('이제 작품이 내 폴더에 모여요',2800)}}
 const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='image/*,video/*,audio/*,.pdf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.json';inp.hidden=true;document.body.append(inp);
 inp.onchange=async()=>{const F=[...inp.files];inp.value='';let n=0,w='';for(const f of F){const r=await add(f,f.name,pickAct||ACT[0]);if(r)w=r;else n++}say(w?`${n?n+'개를 보내요. ':''}${WHY[w]}`:`${n}개를 보내고 있어요`,w?4200:2400)};
+/* 반에 들어가면 하던 것을 두고 내 수업 화면으로 간다 */const leaveHome=()=>{if(Trip.mode!=='home')q('#homeBtn').click();else shelf()};
 const line=()=>on?(code?`${code} 코드로 저장해요`:'내 코드 넣고 드라이브에 저장'):'';
 /* 안내 글: 코드를 넣은 기기에서는 저장이 드라이브로도 가므로 말을 다르게 한다 */
 const note=(alone,both)=>on&&code?both:alone;
-return{hub,save,line,note,get on(){return on},_:{actOf,known,get Q(){return Q},add,pump}}})();
+return{hub,ask,call,save,line,note,clear(){setCode('');seen.clear()},get code(){return code},get on(){return on},_:{actOf,known,get Q(){return Q},add,pump}}})();
