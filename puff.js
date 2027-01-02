@@ -50,7 +50,7 @@ const fold=(u,a,y)=>{const w=u.w,h=u.h,z=.055*(y?h:w),c=cos(a),s=sin(a);bend(u,(
 /* c: 숲 친구 하나, st: air 나는 중, sit 머무는 중, walk 길을 걷는 중 */
 function pose(c,st,dt,go,walk,S){const u=c.o.userData,A=u.act,b=u.b,t=c.clk,w=u.w,h=u.h,K=A.k;b.position.set(0,0,0);
   const turn=(y,k=7)=>{c.ty0=c.ty0===undefined?y:c.ty0+(y-c.ty0)*Math.min(1,dt*k);return c.ty0};
-  if(A.t==='bird')return bird(c,u,A,b,t,st,dt,go,walk,S,turn);
+  /* 움직임 파일이 늦게 오면 그때까지 가만히 선다 */if(A.t==='bird'&&typeof Flit==='undefined')return;if(A.t==='bird')return bird(c,u,A,b,t,st,dt,go,walk,S,turn);
   if(A.t==='air'){const ax=K==='glide';if(K==='buzz'){const a=S(st==='sit'?1.2:3)*.1;b.rotation.set(st==='sit'?-.15:S(4)*.12,S(st==='sit'?.6:2)*.4,st==='sit'?S(1.2)*.05:cl(-c.v.x*.5,-.4,.4));bend(u,(X,Y,Z)=>[X,Y,Z+Math.abs(X)/w*Math.abs(X)*(a+(st==='sit'?0:sin(t*26+c.ph)*.5))]);return}
     if(st==='sit'){/* 쉬는 나비는 천천히 날개를 세웠다 편다 */fold(u,ax?.1+S(.8)*.06:.62+S(1.1)*.55+(S(.37)>.7?sin(t*6)*.2:0),ax);b.rotation.set(-.32,S(.3)*.35,ax?0:(c.ph%3-1)*.35+S(.6)*.06);return}
     const q=(t*.5+c.ph)%3,f=ax?.12+sin(t*3)*.1:K==='bat'?.25+sin(t*15+c.ph)*.75:q>2.35?.32:.38+sin(t*(8+c.ph%3)+c.ph)*.82;fold(u,f,ax);b.rotation.set(ax?-.9:-.72,turn(cl(c.v.x*.7,-.6,.6),3),ax?(c.v.x<0?PI:0)+cl(c.v.y*.5,-.4,.4)*(c.v.x<0?-1:1):cl(-c.v.x*1.1,-.8,.8));b.position.y=ax?0:-sin(t*(8+c.ph%3)+c.ph)*.03;return}
