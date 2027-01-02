@@ -65,16 +65,19 @@ function hub(){
     if(k==='pick'){pickAct=q('#dra').value;return inp.click()}if(k==='out')return ask();if(!x||x===now)return;
     if(k==='again'){if(['code','off'].includes(x.why))x.code=code;x.why='';await keep(x);list();return pump()}
     if(k==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='정말 뺄까요?';return}await drop(x);seen.clear();chip();list()}}}
+/* 코드 확인하고 들어가기. room은 반 코드(없어도 된다). 안 되면 까닭을 글로 돌려준다 */
+async function enter(c,room){const r=await call({do:'check',code:c,...(room?{room}:{})});
+  if(!r.ok)return r.why==='net'?'인터넷에 이어진 뒤 코드를 넣어 주세요':r.why==='busy'?'드라이브에 닿지 못했어요. 잠시 뒤 다시 해 주세요':r.why==='cls'?'반 코드가 이 학생 코드의 반과 달라요. 카드를 다시 봐 주세요':r.why==='none'?'이 학생 코드는 아직 반에 들어 있지 않아요. 선생님께 물어보세요':WHY[r.why]||'다시 해 주세요';
+  setCode(c);seen.clear();if(window.Klass&&Klass.take(c,r)){close();leaveHome();say('내 수업이 여기에 있어요',2800);return''}shelf();hub();say('이제 작품이 내 폴더에 모여요',2800);return''}
 /* pre: 링크로 가져온 코드. 바로 확인까지 누른다 */
-function ask(pre=''){open(`<h2>내 코드 넣기</h2><p>선생님이 준 코드를 넣으면 내 수업에 들어가고, 내 작품이 내 폴더에 모여요.</p><label class="field"><span>코드</span><input id="drc" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) 나비1234" value="${esc(pre)}"></label><div class="wrap"><button class="btn main" data-dr="ok">확인</button>${code&&!(window.Klass&&Klass.on)?'<button class="btn" data-dr="none">코드 빼기</button>':''}</div>`);
+function ask(pre=''){open(`<h2>내 코드 넣기</h2><p>선생님이 준 코드를 넣으면 내 수업에 들어가고, 내 작품이 내 폴더에 모여요.</p><label class="field"><span>코드</span><input id="drc" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) 함께01" value="${esc(pre)}"></label><div class="wrap"><button class="btn main" data-dr="ok">확인</button>${code&&!(window.Klass&&Klass.on)?'<button class="btn" data-dr="none">코드 빼기</button>':''}</div>`);
   const i=q('#drc');i.focus();i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)q('[data-dr=ok]').click()};
   q('#sheet').onclick=async e=>{const b=e.target.closest('[data-dr]');if(!b)return;if(b.dataset.dr==='none'){setCode('');close();shelf();return say('코드를 뺐어요. 이제 이 기기에만 저장돼요',3200)}
-    const c=i.value.replace(/\s/g,'');if(!c)return say('코드를 적어 주세요');b.disabled=true;b.textContent='확인하고 있어요';const r=await call({do:'check',code:c});if(!b.isConnected)return;b.disabled=false;b.textContent='확인';
-    if(!r.ok){const m=r.why==='net'?'인터넷에 이어진 뒤 코드를 넣어 주세요':r.why==='busy'?'드라이브에 닿지 못했어요. 잠시 뒤 다시 해 주세요':WHY[r.why]||'다시 해 주세요';q('#sheet h2+p').textContent=m;return say(m,3800)}setCode(c);seen.clear();if(window.Klass&&Klass.take(c,r)){close();leaveHome();return say('내 수업이 여기에 있어요',2800)}shelf();hub();say('이제 작품이 내 폴더에 모여요',2800)};if(pre)q('[data-dr=ok]').click()}
+    const c=i.value.replace(/\s/g,'');if(!c)return say('코드를 적어 주세요');b.disabled=true;b.textContent='확인하고 있어요';const m=await enter(c);if(!b.isConnected)return;b.disabled=false;b.textContent='확인';if(m){q('#sheet h2+p').textContent=m;say(m,3800)}};if(pre)q('[data-dr=ok]').click()}
 const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='image/*,video/*,audio/*,.pdf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.json';inp.hidden=true;document.body.append(inp);
 inp.onchange=async()=>{const F=[...inp.files];inp.value='';let n=0,w='';for(const f of F){const r=await add(f,f.name,pickAct||ACT[0]);if(r)w=r;else n++}say(w?`${n?n+'개를 보내요. ':''}${WHY[w]}`:`${n}개를 보내고 있어요`,w?4200:2400)};
 /* 반에 들어가면 하던 것을 두고 내 수업 화면으로 간다 */const leaveHome=()=>{if(Trip.mode!=='home')q('#homeBtn').click();else shelf()};
 const line=()=>on?(code?`${code} 코드로 저장해요`:'내 코드 넣고 드라이브에 저장'):'';
 /* 안내 글: 코드를 넣은 기기에서는 저장이 드라이브로도 가므로 말을 다르게 한다 */
 const note=(alone,both)=>on&&code?both:alone;
-return{hub,ask,call,save,line,note,clear(){setCode('');seen.clear()},get code(){return code},get on(){return on},_:{actOf,known,get Q(){return Q},add,pump}}})();
+return{hub,ask,enter,call,save,line,note,clear(){setCode('');seen.clear()},get code(){return code},get on(){return on},_:{actOf,known,get Q(){return Q},add,pump}}})();
